@@ -1,7 +1,11 @@
 <div align="center">
 
-<!-- Autumn Twilight Animated Header Banner (Matches portfolio-autumn-psi.vercel.app) -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1D1020,35:2B1B2E,70:A8321F,90:D9622B,100:F2A541&height=220&section=header&text=Anurag%20Yadav&fontSize=56&fontColor=F6E7C8&fontAlignY=38&desc=Systems%20Programmer%20%E2%80%A2%20Full-Stack%20Developer%20%E2%80%A2%20Creator%20of%20NovaCPP&descSize=16&descAlignY=62&descColor=F6E7C8&animation=fadeIn" width="100%" alt="Anurag Yadav — Autumn Twilight Header" />
+<!-- Custom Live Autumn Twilight Solar System Hero (Auto-updated via GitHub Actions) -->
+<a href="https://portfolio-autumn-psi.vercel.app/">
+  <img src="./assets/autumn-solar-system.svg" width="100%" alt="Autumn Observatory — @CfRadar Solar System" />
+</a>
+
+<br />
 
 <!-- Dynamic Typing Subtitle -->
 <a href="https://portfolio-autumn-psi.vercel.app/">

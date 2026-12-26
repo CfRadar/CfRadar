@@ -1,0 +1,663 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="100%" role="img" aria-label="Autumn Twilight Solar System — @CfRadar">
+  <title>Autumn Observatory — @CfRadar GitHub Solar System</title>
+  <defs>
+    <!-- Deep Twilight Autumn Sky Backdrop -->
+    <radialGradient id="skyBg" cx="50%" cy="52%" r="72%">
+      <stop offset="0%" stop-color="#351E34" />
+      <stop offset="42%" stop-color="#221226" />
+      <stop offset="78%" stop-color="#190D1D" />
+      <stop offset="100%" stop-color="#110814" />
+    </radialGradient>
+
+    <!-- Warm Autumn Nebula Clouds -->
+    <radialGradient id="nebulaLeft" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A8321F" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#3A2330" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#1D1020" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="nebulaRight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D9622B" stop-opacity="0.18" />
+      <stop offset="55%" stop-color="#4A2F1F" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#1D1020" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Central Autumn Sun Corona -->
+    <radialGradient id="sunCoronaOuter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2A541" stop-opacity="0.58" />
+      <stop offset="38%" stop-color="#D9622B" stop-opacity="0.28" />
+      <stop offset="70%" stop-color="#A8321F" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#1D1020" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="sunCoronaInner" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.85" />
+      <stop offset="65%" stop-color="#F2A541" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#D9622B" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Shooting Comet Tail Gradient -->
+    <linearGradient id="cometTailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D9622B" stop-opacity="0" />
+      <stop offset="55%" stop-color="#F2A541" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#FFF5D6" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Outer Frame Accent Gradient -->
+    <linearGradient id="frameAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2A541" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#A8321F" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#D9622B" stop-opacity="0.65" />
+    </linearGradient>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <radialGradient id="planetGrad0" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF1D0" />
+      <stop offset="52%" stop-color="#D9622B" />
+      <stop offset="100%" stop-color="#6E2314" />
+    </radialGradient>
+
+    <radialGradient id="planetGrad1" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F6C8A8" />
+      <stop offset="52%" stop-color="#A8321F" />
+      <stop offset="100%" stop-color="#4A1118" />
+    </radialGradient>
+
+    <radialGradient id="planetGrad2" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#DCE8B4" />
+      <stop offset="52%" stop-color="#5E6B3A" />
+      <stop offset="100%" stop-color="#273118" />
+    </radialGradient>
+
+    <radialGradient id="planetGrad3" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF3C4" />
+      <stop offset="52%" stop-color="#E0B83A" />
+      <stop offset="100%" stop-color="#7A5414" />
+    </radialGradient>
+
+    <radialGradient id="planetGrad4" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#D8E4F8" />
+      <stop offset="52%" stop-color="#4C7BB0" />
+      <stop offset="100%" stop-color="#1E2E4A" />
+    </radialGradient>
+
+    <radialGradient id="planetGrad5" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F6E7C8" />
+      <stop offset="52%" stop-color="#C47A4A" />
+      <stop offset="100%" stop-color="#4A2428" />
+    </radialGradient>
+  </defs>
+
+  <style>
+    @keyframes twinkleSlow {
+      0%, 100% { opacity: 0.28; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes sunPulse {
+      0%, 100% { opacity: 0.82; }
+      50% { opacity: 1; }
+    }
+    .twinkle-1 { animation: twinkleSlow 3.6s ease-in-out infinite; }
+    .twinkle-2 { animation: twinkleSlow 4.8s ease-in-out 1.1s infinite; }
+    .twinkle-3 { animation: twinkleSlow 5.9s ease-in-out 2.2s infinite; }
+    .twinkle-4 { animation: twinkleSlow 7.1s ease-in-out 0.6s infinite; }
+    .sun-pulse { animation: sunPulse 4.5s ease-in-out infinite; }
+  </style>
+
+  <!-- Main Rounded Twilight Card -->
+  <rect x="2" y="2" width="1196" height="656" rx="18" fill="url(#skyBg)" stroke="url(#frameAccent)" stroke-width="1.6" />
+  <rect x="10" y="10" width="1180" height="640" rx="13" fill="none" stroke="#4A2F1F" stroke-width="1" opacity="0.75" />
+
+  <!-- Nebula Atmosphere Clouds -->
+  <ellipse cx="260" cy="240" rx="280" ry="180" fill="url(#nebulaLeft)" />
+  <ellipse cx="940" cy="430" rx="310" ry="190" fill="url(#nebulaRight)" />
+
+  <!-- Subtle Observatory Astrolabe Crosshairs -->
+  <g stroke="#4A2F1F" stroke-width="0.8" opacity="0.35">
+    <line x1="600" y1="62" x2="600" y2="600" stroke-dasharray="3 8" />
+    <line x1="48" y1="340" x2="1152" y2="340" stroke-dasharray="3 8" />
+  </g>
+
+  <!-- Corner HUD Brackets -->
+  <g stroke="#F2A541" stroke-width="1.6" fill="none" opacity="0.7">
+    <path d="M 22,42 L 22,22 L 42,22" />
+    <path d="M 1158,22 L 1178,22 L 1178,42" />
+    <path d="M 22,618 L 22,638 L 42,638" />
+    <path d="M 1158,638 L 1178,638 L 1178,618" />
+  </g>
+
+  <!-- Starfield & Drifting Autumn Embers -->
+  <g id="starfield">
+    <circle cx="1154.5" cy="424.0" r="1.15" fill="#F6E7C8" opacity="0.60" class="twinkle-1" />
+    <circle cx="949.6" cy="624.4" r="0.75" fill="#F2A541" opacity="0.41" class="twinkle-2" />
+    <circle cx="1044.0" cy="570.1" r="1.70" fill="#F6E7C8" opacity="0.69" class="twinkle-3" />
+    <circle cx="975.6" cy="581.6" r="1.15" fill="#F6E7C8" opacity="0.85" class="twinkle-4" />
+    <circle cx="1098.7" cy="372.9" r="1.15" fill="#F6E7C8" opacity="0.67" class="twinkle-1" />
+    <circle cx="119.1" cy="547.6" r="0.75" fill="#8F778D" opacity="0.65" class="twinkle-2" />
+    <circle cx="936.5" cy="101.3" r="0.75" fill="#F2A541" opacity="0.39" class="twinkle-4" />
+    <circle cx="808.4" cy="155.4" r="0.75" fill="#F6E7C8" opacity="0.84" class="twinkle-1" />
+    <circle cx="898.5" cy="568.4" r="0.75" fill="#FFE4B5" opacity="0.49" class="twinkle-2" />
+    <circle cx="792.1" cy="513.6" r="1.15" fill="#8F778D" opacity="0.77" class="twinkle-3" />
+    <circle cx="954.1" cy="621.2" r="0.75" fill="#9FB067" opacity="0.37" class="twinkle-4" />
+    <circle cx="850.6" cy="450.4" r="0.75" fill="#8F778D" opacity="0.51" class="twinkle-1" />
+    <circle cx="946.5" cy="164.0" r="1.15" fill="#8F778D" opacity="0.84" class="twinkle-3" />
+    <circle cx="379.1" cy="500.9" r="0.75" fill="#8F778D" opacity="0.36" class="twinkle-4" />
+    <circle cx="439.2" cy="615.1" r="0.75" fill="#8F778D" opacity="0.92" class="twinkle-1" />
+    <circle cx="1021.2" cy="206.3" r="0.75" fill="#8F778D" opacity="0.66" class="twinkle-3" />
+    <circle cx="1057.2" cy="140.2" r="0.75" fill="#F6E7C8" opacity="0.90" class="twinkle-4" />
+    <circle cx="42.8" cy="166.6" r="0.75" fill="#8F778D" opacity="0.57" class="twinkle-1" />
+    <circle cx="174.9" cy="278.1" r="1.15" fill="#FFE4B5" opacity="0.54" class="twinkle-2" />
+    <circle cx="814.9" cy="402.4" r="0.75" fill="#FFE4B5" opacity="0.82" class="twinkle-3" />
+    <circle cx="1114.2" cy="292.0" r="0.75" fill="#FFE4B5" opacity="0.57" class="twinkle-4" />
+    <circle cx="679.8" cy="24.5" r="1.15" fill="#F6E7C8" opacity="0.67" class="twinkle-1" />
+    <circle cx="871.7" cy="318.8" r="0.75" fill="#FFE4B5" opacity="0.45" class="twinkle-2" />
+    <circle cx="595.8" cy="42.0" r="0.75" fill="#FFE4B5" opacity="0.73" class="twinkle-3" />
+    <circle cx="741.8" cy="566.7" r="0.75" fill="#F6E7C8" opacity="0.92" class="twinkle-4" />
+    <circle cx="160.2" cy="18.0" r="0.75" fill="#9FB067" opacity="0.84" class="twinkle-1" />
+    <circle cx="268.5" cy="218.5" r="1.15" fill="#F6E7C8" opacity="0.58" class="twinkle-2" />
+    <circle cx="321.2" cy="113.0" r="0.75" fill="#F2A541" opacity="0.69" class="twinkle-3" />
+    <circle cx="656.0" cy="540.0" r="0.75" fill="#F6E7C8" opacity="0.58" class="twinkle-4" />
+    <circle cx="309.2" cy="136.8" r="1.70" fill="#8F778D" opacity="0.82" class="twinkle-1" />
+    <circle cx="590.7" cy="172.5" r="0.75" fill="#8F778D" opacity="0.92" class="twinkle-2" />
+    <circle cx="571.0" cy="194.4" r="1.15" fill="#9FB067" opacity="0.78" class="twinkle-3" />
+    <circle cx="218.7" cy="135.8" r="0.75" fill="#8F778D" opacity="0.64" class="twinkle-4" />
+    <circle cx="641.6" cy="54.2" r="0.75" fill="#F6E7C8" opacity="0.37" class="twinkle-1" />
+    <circle cx="968.5" cy="322.7" r="0.75" fill="#9FB067" opacity="0.74" class="twinkle-2" />
+    <circle cx="411.2" cy="164.6" r="1.70" fill="#8F778D" opacity="0.79" class="twinkle-3" />
+    <circle cx="760.9" cy="242.7" r="0.75" fill="#F6E7C8" opacity="0.72" class="twinkle-4" />
+    <circle cx="193.5" cy="66.4" r="1.15" fill="#F6E7C8" opacity="0.90" class="twinkle-1" />
+    <circle cx="891.6" cy="113.7" r="0.75" fill="#FFE4B5" opacity="0.49" class="twinkle-2" />
+    <circle cx="283.7" cy="165.1" r="1.70" fill="#9FB067" opacity="0.73" class="twinkle-3" />
+    <circle cx="568.7" cy="601.9" r="0.75" fill="#F2A541" opacity="0.63" class="twinkle-4" />
+    <circle cx="139.4" cy="426.4" r="0.75" fill="#9FB067" opacity="0.68" class="twinkle-1" />
+    <circle cx="723.4" cy="444.1" r="0.75" fill="#FFE4B5" opacity="0.68" class="twinkle-2" />
+    <circle cx="459.2" cy="34.6" r="0.75" fill="#9FB067" opacity="0.79" class="twinkle-3" />
+    <circle cx="721.4" cy="516.2" r="0.75" fill="#F2A541" opacity="0.56" class="twinkle-4" />
+    <circle cx="336.1" cy="639.6" r="0.75" fill="#FFE4B5" opacity="0.41" class="twinkle-1" />
+    <circle cx="672.2" cy="634.7" r="1.15" fill="#F2A541" opacity="0.86" class="twinkle-2" />
+    <circle cx="1078.2" cy="228.4" r="1.15" fill="#FFE4B5" opacity="0.88" class="twinkle-3" />
+    <circle cx="1137.2" cy="428.7" r="0.75" fill="#F6E7C8" opacity="0.61" class="twinkle-4" />
+    <circle cx="880.5" cy="431.9" r="1.15" fill="#8F778D" opacity="0.79" class="twinkle-1" />
+    <circle cx="127.2" cy="175.6" r="1.15" fill="#F6E7C8" opacity="0.82" class="twinkle-2" />
+    <circle cx="358.4" cy="569.4" r="0.75" fill="#9FB067" opacity="0.62" class="twinkle-3" />
+    <circle cx="133.5" cy="364.3" r="0.75" fill="#FFE4B5" opacity="0.89" class="twinkle-4" />
+    <circle cx="1134.4" cy="73.7" r="1.15" fill="#9FB067" opacity="0.70" class="twinkle-1" />
+    <circle cx="229.9" cy="219.8" r="0.75" fill="#FFE4B5" opacity="0.38" class="twinkle-2" />
+    <circle cx="675.7" cy="617.5" r="0.75" fill="#9FB067" opacity="0.75" class="twinkle-3" />
+    <circle cx="1024.3" cy="339.9" r="1.15" fill="#F6E7C8" opacity="0.42" class="twinkle-1" />
+    <circle cx="1173.4" cy="560.3" r="1.15" fill="#FFE4B5" opacity="0.85" class="twinkle-2" />
+    <circle cx="658.7" cy="69.0" r="0.75" fill="#8F778D" opacity="0.39" class="twinkle-3" />
+    <circle cx="231.8" cy="347.7" r="0.75" fill="#FFE4B5" opacity="0.76" class="twinkle-4" />
+    <circle cx="453.5" cy="165.2" r="1.15" fill="#F2A541" opacity="0.67" class="twinkle-1" />
+    <circle cx="461.6" cy="294.7" r="1.15" fill="#F6E7C8" opacity="0.84" class="twinkle-2" />
+    <circle cx="566.3" cy="433.7" r="1.15" fill="#FFE4B5" opacity="0.80" class="twinkle-3" />
+    <circle cx="399.8" cy="262.7" r="1.70" fill="#F6E7C8" opacity="0.63" class="twinkle-1" />
+    <circle cx="81.4" cy="211.4" r="0.75" fill="#9FB067" opacity="0.36" class="twinkle-2" />
+    <circle cx="949.5" cy="277.9" r="0.75" fill="#F2A541" opacity="0.39" class="twinkle-3" />
+    <circle cx="405.9" cy="74.8" r="0.75" fill="#8F778D" opacity="0.49" class="twinkle-4" />
+    <circle cx="408.4" cy="58.9" r="1.15" fill="#9FB067" opacity="0.77" class="twinkle-1" />
+    <circle cx="29.8" cy="23.2" r="0.75" fill="#F6E7C8" opacity="0.40" class="twinkle-2" />
+    <circle cx="775.4" cy="121.3" r="1.15" fill="#8F778D" opacity="0.69" class="twinkle-3" />
+    <circle cx="667.6" cy="28.6" r="1.15" fill="#FFE4B5" opacity="0.66" class="twinkle-4" />
+    <circle cx="947.2" cy="207.6" r="0.75" fill="#F6E7C8" opacity="0.57" class="twinkle-1" />
+    <circle cx="1147.3" cy="550.2" r="0.75" fill="#9FB067" opacity="0.76" class="twinkle-2" />
+    <circle cx="257.2" cy="440.1" r="1.70" fill="#9FB067" opacity="0.67" class="twinkle-3" />
+    <circle cx="797.0" cy="606.1" r="0.75" fill="#8F778D" opacity="0.49" class="twinkle-4" />
+    <circle cx="468.4" cy="229.8" r="1.15" fill="#F6E7C8" opacity="0.78" class="twinkle-1" />
+    <circle cx="1163.7" cy="53.2" r="0.75" fill="#F6E7C8" opacity="0.38" class="twinkle-2" />
+    <circle cx="344.4" cy="200.9" r="1.15" fill="#FFE4B5" opacity="0.73" class="twinkle-3" />
+    <circle cx="38.1" cy="70.1" r="0.75" fill="#9FB067" opacity="0.88" class="twinkle-4" />
+    <circle cx="895.5" cy="221.9" r="0.75" fill="#F6E7C8" opacity="0.40" class="twinkle-1" />
+    <circle cx="255.7" cy="176.6" r="1.15" fill="#F6E7C8" opacity="0.87" class="twinkle-2" />
+    <circle cx="267.2" cy="20.5" r="1.70" fill="#FFE4B5" opacity="0.67" class="twinkle-4" />
+    <circle cx="678.1" cy="507.5" r="0.75" fill="#FFE4B5" opacity="0.57" class="twinkle-2" />
+    <circle cx="47.6" cy="178.5" r="1.70" fill="#8F778D" opacity="0.69" class="twinkle-3" />
+    <circle cx="644.0" cy="422.8" r="1.15" fill="#F2A541" opacity="0.64" class="twinkle-4" />
+    <circle cx="1026.3" cy="353.4" r="0.75" fill="#F2A541" opacity="0.89" class="twinkle-1" />
+    <circle cx="892.3" cy="126.0" r="0.75" fill="#9FB067" opacity="0.60" class="twinkle-2" />
+    <circle cx="374.8" cy="20.9" r="0.75" fill="#FFE4B5" opacity="0.62" class="twinkle-3" />
+    <circle cx="1152.3" cy="486.4" r="0.75" fill="#9FB067" opacity="0.76" class="twinkle-4" />
+    <circle cx="324.2" cy="638.8" r="1.15" fill="#F6E7C8" opacity="0.64" class="twinkle-1" />
+    <circle cx="1031.4" cy="457.8" r="0.75" fill="#FFE4B5" opacity="0.84" class="twinkle-2" />
+    <circle cx="706.5" cy="562.0" r="0.75" fill="#9FB067" opacity="0.86" class="twinkle-3" />
+    <circle cx="1153.2" cy="144.4" r="1.70" fill="#F6E7C8" opacity="0.52" class="twinkle-4" />
+    <circle cx="421.8" cy="271.7" r="1.15" fill="#FFE4B5" opacity="0.62" class="twinkle-1" />
+    <circle cx="854.0" cy="387.5" r="0.75" fill="#F6E7C8" opacity="0.91" class="twinkle-2" />
+    <circle cx="786.5" cy="234.0" r="1.15" fill="#8F778D" opacity="0.48" class="twinkle-3" />
+    <circle cx="652.6" cy="24.8" r="0.75" fill="#8F778D" opacity="0.85" class="twinkle-4" />
+    <circle cx="334.7" cy="487.3" r="1.15" fill="#F2A541" opacity="0.44" class="twinkle-1" />
+    <circle cx="635.2" cy="104.7" r="1.15" fill="#8F778D" opacity="0.68" class="twinkle-2" />
+    <circle cx="80.5" cy="527.0" r="1.15" fill="#F6E7C8" opacity="0.44" class="twinkle-3" />
+    <circle cx="89.4" cy="534.3" r="1.15" fill="#F2A541" opacity="0.90" class="twinkle-4" />
+    <circle cx="768.8" cy="589.2" r="1.70" fill="#8F778D" opacity="0.52" class="twinkle-1" />
+    <circle cx="814.2" cy="130.0" r="1.15" fill="#F2A541" opacity="0.56" class="twinkle-2" />
+    <circle cx="690.7" cy="408.2" r="1.15" fill="#F2A541" opacity="0.66" class="twinkle-3" />
+    <circle cx="509.6" cy="57.4" r="1.15" fill="#8F778D" opacity="0.66" class="twinkle-4" />
+    <circle cx="160.5" cy="343.8" r="1.15" fill="#F6E7C8" opacity="0.62" class="twinkle-2" />
+    <circle cx="609.8" cy="579.5" r="0.75" fill="#FFE4B5" opacity="0.62" class="twinkle-3" />
+    <path d="M 110,125.5 Q 110,130 114.5,130 Q 110,130 110,134.5 Q 110,130 105.5,130 Q 110,130 110,125.5 Z" fill="#F6E7C8" opacity="0.85" class="twinkle-1" />
+    <path d="M 245,88.8 Q 245,92 248.2,92 Q 245,92 245,95.2 Q 245,92 241.8,92 Q 245,92 245,88.8 Z" fill="#F2A541" opacity="0.85" class="twinkle-2" />
+    <path d="M 960,103.5 Q 960,108 964.5,108 Q 960,108 960,112.5 Q 960,108 955.5,108 Q 960,108 960,103.5 Z" fill="#F2A541" opacity="0.85" class="twinkle-3" />
+    <path d="M 1095,151.8 Q 1095,155 1098.2,155 Q 1095,155 1095,158.2 Q 1095,155 1091.8,155 Q 1095,155 1095,151.8 Z" fill="#F6E7C8" opacity="0.85" class="twinkle-4" />
+    <path d="M 145,515.5 Q 145,520 149.5,520 Q 145,520 145,524.5 Q 145,520 140.5,520 Q 145,520 145,515.5 Z" fill="#F2A541" opacity="0.85" class="twinkle-1" />
+    <path d="M 295,571.8 Q 295,575 298.2,575 Q 295,575 295,578.2 Q 295,575 291.8,575 Q 295,575 295,571.8 Z" fill="#F2A541" opacity="0.85" class="twinkle-2" />
+    <path d="M 915,555.5 Q 915,560 919.5,560 Q 915,560 915,564.5 Q 915,560 910.5,560 Q 915,560 915,555.5 Z" fill="#F6E7C8" opacity="0.85" class="twinkle-3" />
+    <path d="M 1080,491.8 Q 1080,495 1083.2,495 Q 1080,495 1080,498.2 Q 1080,495 1076.8,495 Q 1080,495 1080,491.8 Z" fill="#F2A541" opacity="0.85" class="twinkle-4" />
+    <path d="M 430,83.5 Q 430,88 434.5,88 Q 430,88 430,92.5 Q 430,88 425.5,88 Q 430,88 430,83.5 Z" fill="#F2A541" opacity="0.85" class="twinkle-1" />
+    <path d="M 785,80.8 Q 785,84 788.2,84 Q 785,84 785,87.2 Q 785,84 781.8,84 Q 785,84 785,80.8 Z" fill="#F6E7C8" opacity="0.85" class="twinkle-2" />
+    <path d="M 72,325.5 Q 72,330 76.5,330 Q 72,330 72,334.5 Q 72,330 67.5,330 Q 72,330 72,325.5 Z" fill="#F2A541" opacity="0.85" class="twinkle-3" />
+    <path d="M 1135,306.8 Q 1135,310 1138.2,310 Q 1135,310 1135,313.2 Q 1135,310 1131.8,310 Q 1135,310 1135,306.8 Z" fill="#F2A541" opacity="0.85" class="twinkle-4" />
+    <g opacity="0.72"><ellipse cx="85" cy="190" rx="3.3" ry="1.8" fill="#D9622B" transform="rotate(-28 85 190)"><animateTransform attributeName="transform" type="translate" values="0,0; 10,-14; -6,-26; 0,0" dur="14s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.3;0.85;0.4;0.3" dur="14s" repeatCount="indefinite" /></ellipse></g>
+    <g opacity="0.72"><ellipse cx="170" cy="445" rx="3.0" ry="1.6" fill="#F2A541" transform="rotate(-28 170 445)"><animateTransform attributeName="transform" type="translate" values="0,0; 10,-14; -6,-26; 0,0" dur="17s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.3;0.85;0.4;0.3" dur="17s" repeatCount="indefinite" /></ellipse></g>
+    <g opacity="0.72"><ellipse cx="1040" cy="210" rx="3.4" ry="1.8" fill="#A8321F" transform="rotate(-28 1040 210)"><animateTransform attributeName="transform" type="translate" values="0,0; 10,-14; -6,-26; 0,0" dur="16s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.3;0.85;0.4;0.3" dur="16s" repeatCount="indefinite" /></ellipse></g>
+    <g opacity="0.72"><ellipse cx="1115" cy="420" rx="3.0" ry="1.6" fill="#E0B83A" transform="rotate(-28 1115 420)"><animateTransform attributeName="transform" type="translate" values="0,0; 10,-14; -6,-26; 0,0" dur="19s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.3;0.85;0.4;0.3" dur="19s" repeatCount="indefinite" /></ellipse></g>
+    <g opacity="0.72"><ellipse cx="330" cy="590" rx="2.8" ry="1.5" fill="#D9622B" transform="rotate(-28 330 590)"><animateTransform attributeName="transform" type="translate" values="0,0; 10,-14; -6,-26; 0,0" dur="15s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.3;0.85;0.4;0.3" dur="15s" repeatCount="indefinite" /></ellipse></g>
+    <g opacity="0.72"><ellipse cx="865" cy="590" rx="3.2" ry="1.7" fill="#F2A541" transform="rotate(-28 865 590)"><animateTransform attributeName="transform" type="translate" values="0,0; 10,-14; -6,-26; 0,0" dur="18s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.3;0.85;0.4;0.3" dur="18s" repeatCount="indefinite" /></ellipse></g>
+  </g>
+
+  <!-- Orbital Rings -->
+  <g id="orbits">
+    <ellipse cx="600" cy="340" rx="132" ry="57" fill="none" stroke="#F2A541" stroke-width="1.15" stroke-dasharray="4 6" opacity="0.42" />
+    <ellipse cx="600" cy="340" rx="206" ry="89" fill="none" stroke="#F2A541" stroke-width="1.15" stroke-dasharray="4 6" opacity="0.42" />
+    <ellipse cx="600" cy="340" rx="304" ry="131" fill="none" stroke="#8F4A1F" stroke-width="1.15" stroke-dasharray="4 6" opacity="0.48" />
+    <ellipse cx="600" cy="340" rx="382" ry="164" fill="none" stroke="#8F4A1F" stroke-width="1.15" stroke-dasharray="4 6" opacity="0.48" />
+    <ellipse cx="600" cy="340" rx="456" ry="196" fill="none" stroke="#4A2F1F" stroke-width="1.15" stroke-dasharray="4 6" opacity="0.55" />
+    <ellipse cx="600" cy="340" rx="524" ry="225" fill="none" stroke="#4A2F1F" stroke-width="1.15" stroke-dasharray="4 6" opacity="0.55" />
+  </g>
+
+  <!-- Asteroid / Autumn Ember Belt between Inner & Outer Orbits -->
+  <g id="asteroidBelt">
+    <circle cx="855.0" cy="337.6" r="1.21" fill="#8F778D" opacity="0.65" />
+    <circle cx="846.5" cy="350.7" r="1.29" fill="#9FB067" opacity="0.53" />
+    <circle cx="857.3" cy="362.9" r="0.93" fill="#8F4A1F" opacity="0.59" />
+    <circle cx="835.8" cy="374.2" r="1.61" fill="#8F4A1F" opacity="0.65" />
+    <circle cx="832.4" cy="382.1" r="1.09" fill="#F2A541" opacity="0.43" />
+    <circle cx="834.3" cy="390.0" r="1.26" fill="#8F4A1F" opacity="0.45" />
+    <circle cx="817.2" cy="398.6" r="1.40" fill="#8F778D" opacity="0.66" />
+    <circle cx="789.8" cy="409.0" r="1.30" fill="#8F4A1F" opacity="0.48" />
+    <circle cx="785.9" cy="416.4" r="0.90" fill="#F2A541" opacity="0.64" />
+    <circle cx="757.7" cy="422.3" r="1.23" fill="#9FB067" opacity="0.69" />
+    <circle cx="750.5" cy="433.7" r="1.89" fill="#8F4A1F" opacity="0.53" />
+    <circle cx="715.1" cy="433.9" r="1.32" fill="#8F778D" opacity="0.57" />
+    <circle cx="689.6" cy="440.2" r="0.93" fill="#A8321F" opacity="0.46" />
+    <circle cx="671.3" cy="445.6" r="1.25" fill="#A8321F" opacity="0.49" />
+    <circle cx="648.6" cy="449.1" r="1.40" fill="#9FB067" opacity="0.55" />
+    <circle cx="634.9" cy="451.4" r="1.77" fill="#8F778D" opacity="0.42" />
+    <circle cx="598.3" cy="453.4" r="1.57" fill="#F2A541" opacity="0.58" />
+    <circle cx="570.8" cy="449.2" r="1.80" fill="#A8321F" opacity="0.31" />
+    <circle cx="554.9" cy="447.1" r="1.50" fill="#F2A541" opacity="0.36" />
+    <circle cx="534.9" cy="444.6" r="1.13" fill="#F2A541" opacity="0.68" />
+    <circle cx="499.8" cy="441.8" r="0.90" fill="#8F4A1F" opacity="0.44" />
+    <circle cx="480.0" cy="438.6" r="1.62" fill="#9FB067" opacity="0.35" />
+    <circle cx="450.5" cy="430.3" r="1.31" fill="#9FB067" opacity="0.48" />
+    <circle cx="431.4" cy="425.8" r="0.85" fill="#F2A541" opacity="0.68" />
+    <circle cx="428.4" cy="418.1" r="1.35" fill="#8F778D" opacity="0.63" />
+    <circle cx="406.0" cy="406.4" r="1.88" fill="#A8321F" opacity="0.50" />
+    <circle cx="398.7" cy="402.2" r="1.11" fill="#9FB067" opacity="0.31" />
+    <circle cx="380.0" cy="389.4" r="0.90" fill="#9FB067" opacity="0.38" />
+    <circle cx="355.9" cy="382.9" r="1.14" fill="#8F778D" opacity="0.51" />
+    <circle cx="352.0" cy="368.7" r="1.16" fill="#F2A541" opacity="0.66" />
+    <circle cx="341.4" cy="359.7" r="1.30" fill="#9FB067" opacity="0.46" />
+    <circle cx="350.0" cy="349.1" r="1.76" fill="#A8321F" opacity="0.56" />
+    <circle cx="346.1" cy="342.2" r="1.27" fill="#F2A541" opacity="0.31" />
+    <circle cx="344.2" cy="331.4" r="0.98" fill="#A8321F" opacity="0.51" />
+    <circle cx="347.7" cy="322.3" r="0.81" fill="#8F778D" opacity="0.38" />
+    <circle cx="348.8" cy="308.1" r="1.65" fill="#A8321F" opacity="0.49" />
+    <circle cx="358.0" cy="301.3" r="1.50" fill="#8F778D" opacity="0.42" />
+    <circle cx="377.9" cy="287.0" r="1.19" fill="#8F778D" opacity="0.37" />
+    <circle cx="386.0" cy="275.3" r="1.43" fill="#8F778D" opacity="0.46" />
+    <circle cx="398.8" cy="272.7" r="1.74" fill="#9FB067" opacity="0.64" />
+    <circle cx="409.6" cy="263.0" r="1.34" fill="#8F4A1F" opacity="0.55" />
+    <circle cx="442.1" cy="257.1" r="1.84" fill="#A8321F" opacity="0.64" />
+    <circle cx="461.2" cy="248.7" r="1.36" fill="#A8321F" opacity="0.30" />
+    <circle cx="482.6" cy="240.6" r="1.34" fill="#F2A541" opacity="0.40" />
+    <circle cx="505.7" cy="237.1" r="1.34" fill="#8F778D" opacity="0.62" />
+    <circle cx="527.3" cy="234.4" r="1.10" fill="#8F4A1F" opacity="0.61" />
+    <circle cx="555.0" cy="235.0" r="1.53" fill="#8F4A1F" opacity="0.31" />
+    <circle cx="574.0" cy="231.2" r="1.50" fill="#8F778D" opacity="0.67" />
+    <circle cx="609.3" cy="233.1" r="1.50" fill="#F2A541" opacity="0.43" />
+    <circle cx="622.2" cy="232.0" r="1.89" fill="#A8321F" opacity="0.67" />
+    <circle cx="651.9" cy="235.2" r="1.67" fill="#F2A541" opacity="0.36" />
+    <circle cx="667.7" cy="233.4" r="1.27" fill="#A8321F" opacity="0.66" />
+    <circle cx="701.8" cy="242.6" r="1.00" fill="#F2A541" opacity="0.68" />
+    <circle cx="730.7" cy="244.3" r="1.17" fill="#8F4A1F" opacity="0.68" />
+    <circle cx="746.8" cy="251.2" r="1.56" fill="#8F4A1F" opacity="0.57" />
+    <circle cx="759.2" cy="257.1" r="1.87" fill="#8F4A1F" opacity="0.48" />
+    <circle cx="782.0" cy="266.9" r="1.66" fill="#F2A541" opacity="0.72" />
+    <circle cx="804.6" cy="271.2" r="1.67" fill="#F2A541" opacity="0.64" />
+    <circle cx="818.1" cy="277.5" r="0.93" fill="#8F4A1F" opacity="0.51" />
+    <circle cx="826.5" cy="287.2" r="1.24" fill="#9FB067" opacity="0.36" />
+    <circle cx="835.9" cy="293.4" r="1.66" fill="#F2A541" opacity="0.41" />
+    <circle cx="848.0" cy="312.1" r="1.52" fill="#9FB067" opacity="0.66" />
+    <circle cx="842.3" cy="317.5" r="1.41" fill="#F2A541" opacity="0.71" />
+    <circle cx="862.0" cy="327.1" r="1.50" fill="#8F778D" opacity="0.36" />
+  </g>
+
+  <!-- Central Autumn Sun (@CfRadar Core) -->
+  <g id="centralSun">
+    <circle cx="600" cy="340" r="118" fill="url(#sunCoronaOuter)" class="sun-pulse" />
+    <circle cx="600" cy="340" r="66" fill="url(#sunCoronaInner)" filter="url(#softGlow)" />
+    <!-- Rotating Solar Astrolabe Rays -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 600 340" to="360 600 340" dur="90s" repeatCount="indefinite" />
+      <line x1="644.0" y1="340.0" x2="655.0" y2="340.0" stroke="#F2A541" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      <line x1="644.4" y1="351.9" x2="648.3" y2="352.9" stroke="#F2A541" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+      <line x1="638.1" y1="362.0" x2="647.6" y2="367.5" stroke="#F2A541" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      <line x1="632.5" y1="372.5" x2="635.4" y2="375.4" stroke="#F2A541" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+      <line x1="622.0" y1="378.1" x2="627.5" y2="387.6" stroke="#F2A541" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      <line x1="611.9" y1="384.4" x2="612.9" y2="388.3" stroke="#F2A541" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+      <line x1="600.0" y1="384.0" x2="600.0" y2="395.0" stroke="#F2A541" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      <line x1="588.1" y1="384.4" x2="587.1" y2="388.3" stroke="#F2A541" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+      <line x1="578.0" y1="378.1" x2="572.5" y2="387.6" stroke="#F2A541" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      <line x1="567.5" y1="372.5" x2="564.6" y2="375.4" stroke="#F2A541" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+      <line x1="561.9" y1="362.0" x2="552.4" y2="367.5" stroke="#F2A541" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      <line x1="555.6" y1="351.9" x2="551.7" y2="352.9" stroke="#F2A541" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+      <line x1="556.0" y1="340.0" x2="545.0" y2="340.0" stroke="#F2A541" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      <line x1="555.6" y1="328.1" x2="551.7" y2="327.1" stroke="#F2A541" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+      <line x1="561.9" y1="318.0" x2="552.4" y2="312.5" stroke="#F2A541" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      <line x1="567.5" y1="307.5" x2="564.6" y2="304.6" stroke="#F2A541" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+      <line x1="578.0" y1="301.9" x2="572.5" y2="292.4" stroke="#F2A541" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      <line x1="588.1" y1="295.6" x2="587.1" y2="291.7" stroke="#F2A541" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+      <line x1="600.0" y1="296.0" x2="600.0" y2="285.0" stroke="#F2A541" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      <line x1="611.9" y1="295.6" x2="612.9" y2="291.7" stroke="#F2A541" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+      <line x1="622.0" y1="301.9" x2="627.5" y2="292.4" stroke="#F2A541" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      <line x1="632.5" y1="307.5" x2="635.4" y2="304.6" stroke="#F2A541" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+      <line x1="638.1" y1="318.0" x2="647.6" y2="312.5" stroke="#F2A541" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      <line x1="644.4" y1="328.1" x2="648.3" y2="327.1" stroke="#F2A541" stroke-width="0.9" stroke-linecap="round" opacity="0.72" />
+    </g>
+    
+      <clipPath id="sunAvatarClip">
+        <circle cx="600" cy="340" r="36" />
+      </clipPath>
+      <image href="data:image/jpeg;base64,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" x="564" y="304" width="72" height="72" clip-path="url(#sunAvatarClip)" preserveAspectRatio="xMidYMid slice" />
+      <circle cx="600" cy="340" r="36.5" fill="none" stroke="#F2A541" stroke-width="2.8" />
+      <circle cx="600" cy="340" r="40.5" fill="none" stroke="#F6E7C8" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 4" />
+  </g>
+
+  <!-- Orbiting Language Planets & Repo Moons -->
+  <g id="planets">
+    
+    <!-- Orbit 1: C (72%) -->
+    <g>
+      <animateMotion path="M 732.0,340.0 A 132.0,57.0 0 1,0 468.0,340.0 A 132.0,57.0 0 1,0 732.0,340.0" dur="28s" begin="-20.16s" repeatCount="indefinite" />
+      
+        <ellipse cx="0" cy="0" rx="37.0" ry="17.8" fill="none" stroke="#F6E7C8" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.26" />
+        <g>
+          <animateMotion path="M 37.0,0.0 A 37.0,17.8 0 1,0 -37.0,0.0 A 37.0,17.8 0 1,0 37.0,0.0" dur="7.0s" begin="-1.3s" repeatCount="indefinite" />
+          <circle cx="0" cy="0" r="3.4" fill="#F6E7C8" stroke="#D9622B" stroke-width="1" />
+          <text x="6" y="3" fill="#F6E7C8" fill-opacity="0.92" font-family="'JetBrains Mono','Fira Code',monospace" font-size="8.8" stroke="#1D1020" stroke-width="2.4" paint-order="stroke">NovaCPP</text>
+        </g>
+        <ellipse cx="0" cy="0" rx="48.0" ry="23.0" fill="none" stroke="#F6E7C8" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.26" />
+        <g>
+          <animateMotion path="M 48.0,0.0 A 48.0,23.0 0 1,0 -48.0,0.0 A 48.0,23.0 0 1,0 48.0,0.0" dur="11.5s" begin="-8.0s" repeatCount="indefinite" />
+          <circle cx="0" cy="0" r="3.4" fill="#F6E7C8" stroke="#D9622B" stroke-width="1" />
+          <text x="6" y="3" fill="#F6E7C8" fill-opacity="0.92" font-family="'JetBrains Mono','Fira Code',monospace" font-size="8.8" stroke="#1D1020" stroke-width="2.4" paint-order="stroke">NovaPresentation</text>
+        </g>
+      
+      <!-- Subtle planetary aura -->
+      <circle cx="0" cy="0" r="25" fill="#D9622B" opacity="0.22" />
+      <!-- Planet body -->
+      <circle cx="0" cy="0" r="20" fill="url(#planetGrad0)" stroke="#F6E7C8" stroke-opacity="0.45" stroke-width="1" />
+      <ellipse cx="0" cy="-4.4" rx="17.2" ry="3.6" fill="#FFF1D0" opacity="0.22" /><ellipse cx="0" cy="5.6" rx="16.4" ry="3.2" fill="#6E2314" opacity="0.28" />
+      
+      <!-- Language glyph -->
+      <text x="0" y="3.8" text-anchor="middle" fill="#FFFDF7" font-family="'JetBrains Mono','Fira Code',monospace" font-size="10.5" font-weight="700" stroke="#1D1020" stroke-width="1.6" paint-order="stroke">C</text>
+      <!-- Planet HUD tag -->
+      <g transform="translate(-36.0, 29)">
+        <rect x="0" y="0" width="72" height="17" rx="4" fill="#1D1020" fill-opacity="0.88" stroke="#4A2F1F" stroke-width="1" />
+        <text x="36.0" y="11.6" text-anchor="middle" fill="#F6E7C8" font-family="'JetBrains Mono','Fira Code',monospace" font-size="9.5" font-weight="600">C · 72%</text>
+      </g>
+    </g>
+
+    <!-- Orbit 2: C++ (8%) -->
+    <g>
+      <animateMotion path="M 806.0,340.0 A 206.0,89.0 0 1,0 394.0,340.0 A 206.0,89.0 0 1,0 806.0,340.0" dur="38s" begin="-8.74s" repeatCount="indefinite" />
+      
+      <ellipse cx="0" cy="0" rx="31.5" ry="8.6" fill="none" stroke="#F2A541" stroke-width="2.2" opacity="0.65" transform="rotate(-18)" />
+      <!-- Subtle planetary aura -->
+      <circle cx="0" cy="0" r="23" fill="#A8321F" opacity="0.22" />
+      <!-- Planet body -->
+      <circle cx="0" cy="0" r="18" fill="url(#planetGrad1)" stroke="#F6E7C8" stroke-opacity="0.45" stroke-width="1" />
+      
+      <path d="M -31.5,0 A 31.5,8.6 0 0,0 31.5,0" fill="none" stroke="#F2A541" stroke-width="2.4" opacity="0.9" transform="rotate(-18)" />
+      <!-- Language glyph -->
+      <text x="0" y="3.2" text-anchor="middle" fill="#FFFDF7" font-family="'JetBrains Mono','Fira Code',monospace" font-size="8.8" font-weight="700" stroke="#1D1020" stroke-width="1.6" paint-order="stroke">C++</text>
+      <!-- Planet HUD tag -->
+      <g transform="translate(-36.0, 27)">
+        <rect x="0" y="0" width="72" height="17" rx="4" fill="#1D1020" fill-opacity="0.88" stroke="#4A2F1F" stroke-width="1" />
+        <text x="36.0" y="11.6" text-anchor="middle" fill="#F6E7C8" font-family="'JetBrains Mono','Fira Code',monospace" font-size="9.5" font-weight="600">C++ · 8%</text>
+      </g>
+    </g>
+
+    <!-- Orbit 3: Python (7%) -->
+    <g>
+      <animateMotion path="M 904.0,340.0 A 304.0,131.0 0 1,0 296.0,340.0 A 304.0,131.0 0 1,0 904.0,340.0" dur="50s" begin="-2.00s" repeatCount="indefinite" />
+      
+        <ellipse cx="0" cy="0" rx="33.0" ry="15.8" fill="none" stroke="#F6E7C8" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.26" />
+        <g>
+          <animateMotion path="M 33.0,0.0 A 33.0,15.8 0 1,0 -33.0,0.0 A 33.0,15.8 0 1,0 33.0,0.0" dur="8.6s" begin="-1.5s" repeatCount="indefinite" />
+          <circle cx="0" cy="0" r="3.4" fill="#F6E7C8" stroke="#D9622B" stroke-width="1" />
+          <text x="6" y="3" fill="#F6E7C8" fill-opacity="0.92" font-family="'JetBrains Mono','Fira Code',monospace" font-size="8.8" stroke="#1D1020" stroke-width="2.4" paint-order="stroke">GoogleGamesBot</text>
+        </g>
+        <ellipse cx="0" cy="0" rx="44.0" ry="21.1" fill="none" stroke="#F6E7C8" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.26" />
+        <g>
+          <animateMotion path="M 44.0,0.0 A 44.0,21.1 0 1,0 -44.0,0.0 A 44.0,21.1 0 1,0 44.0,0.0" dur="13.1s" begin="-9.2s" repeatCount="indefinite" />
+          <circle cx="0" cy="0" r="3.4" fill="#F6E7C8" stroke="#D9622B" stroke-width="1" />
+          <text x="6" y="3" fill="#F6E7C8" fill-opacity="0.92" font-family="'JetBrains Mono','Fira Code',monospace" font-size="8.8" stroke="#1D1020" stroke-width="2.4" paint-order="stroke">SheetFill</text>
+        </g>
+      <ellipse cx="0" cy="0" rx="28.0" ry="7.7" fill="none" stroke="#9FB067" stroke-width="2.2" opacity="0.65" transform="rotate(-18)" />
+      <!-- Subtle planetary aura -->
+      <circle cx="0" cy="0" r="21" fill="#5E6B3A" opacity="0.22" />
+      <!-- Planet body -->
+      <circle cx="0" cy="0" r="16" fill="url(#planetGrad2)" stroke="#F6E7C8" stroke-opacity="0.45" stroke-width="1" />
+      
+      <path d="M -28.0,0 A 28.0,7.7 0 0,0 28.0,0" fill="none" stroke="#9FB067" stroke-width="2.4" opacity="0.9" transform="rotate(-18)" />
+      <!-- Language glyph -->
+      <text x="0" y="3.8" text-anchor="middle" fill="#FFFDF7" font-family="'JetBrains Mono','Fira Code',monospace" font-size="10.5" font-weight="700" stroke="#1D1020" stroke-width="1.6" paint-order="stroke">Py</text>
+      <!-- Planet HUD tag -->
+      <g transform="translate(-42.2, 25)">
+        <rect x="0" y="0" width="84" height="17" rx="4" fill="#1D1020" fill-opacity="0.88" stroke="#4A2F1F" stroke-width="1" />
+        <text x="42.2" y="11.6" text-anchor="middle" fill="#F6E7C8" font-family="'JetBrains Mono','Fira Code',monospace" font-size="9.5" font-weight="600">Python · 7%</text>
+      </g>
+    </g>
+
+    <!-- Orbit 4: JavaScript (5%) -->
+    <g>
+      <animateMotion path="M 982.0,340.0 A 382.0,164.0 0 1,0 218.0,340.0 A 382.0,164.0 0 1,0 982.0,340.0" dur="64s" begin="-39.04s" repeatCount="indefinite" />
+      
+        <ellipse cx="0" cy="0" rx="32.0" ry="15.4" fill="none" stroke="#F6E7C8" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.26" />
+        <g>
+          <animateMotion path="M 32.0,0.0 A 32.0,15.4 0 1,0 -32.0,0.0 A 32.0,15.4 0 1,0 32.0,0.0" dur="9.4s" begin="-1.7s" repeatCount="indefinite" />
+          <circle cx="0" cy="0" r="3.4" fill="#F6E7C8" stroke="#D9622B" stroke-width="1" />
+          <text x="6" y="3" fill="#F6E7C8" fill-opacity="0.92" font-family="'JetBrains Mono','Fira Code',monospace" font-size="8.8" stroke="#1D1020" stroke-width="2.4" paint-order="stroke">ResourceManager</text>
+        </g>
+        <ellipse cx="0" cy="0" rx="43.0" ry="20.6" fill="none" stroke="#F6E7C8" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.26" />
+        <g>
+          <animateMotion path="M 43.0,0.0 A 43.0,20.6 0 1,0 -43.0,0.0 A 43.0,20.6 0 1,0 43.0,0.0" dur="13.9s" begin="-9.7s" repeatCount="indefinite" />
+          <circle cx="0" cy="0" r="3.4" fill="#F6E7C8" stroke="#D9622B" stroke-width="1" />
+          <text x="6" y="3" fill="#F6E7C8" fill-opacity="0.92" font-family="'JetBrains Mono','Fira Code',monospace" font-size="8.8" stroke="#1D1020" stroke-width="2.4" paint-order="stroke">CalmCorner</text>
+        </g>
+      
+      <!-- Subtle planetary aura -->
+      <circle cx="0" cy="0" r="20" fill="#E0B83A" opacity="0.22" />
+      <!-- Planet body -->
+      <circle cx="0" cy="0" r="15" fill="url(#planetGrad3)" stroke="#F6E7C8" stroke-opacity="0.45" stroke-width="1" />
+      <ellipse cx="0" cy="-3.3" rx="12.9" ry="2.7" fill="#FFF3C4" opacity="0.22" /><ellipse cx="0" cy="4.2" rx="12.3" ry="2.4" fill="#7A5414" opacity="0.28" />
+      
+      <!-- Language glyph -->
+      <text x="0" y="3.8" text-anchor="middle" fill="#FFFDF7" font-family="'JetBrains Mono','Fira Code',monospace" font-size="10.5" font-weight="700" stroke="#1D1020" stroke-width="1.6" paint-order="stroke">JS</text>
+      <!-- Planet HUD tag -->
+      <g transform="translate(-55.0, 24)">
+        <rect x="0" y="0" width="110" height="17" rx="4" fill="#1D1020" fill-opacity="0.88" stroke="#4A2F1F" stroke-width="1" />
+        <text x="55.0" y="11.6" text-anchor="middle" fill="#F6E7C8" font-family="'JetBrains Mono','Fira Code',monospace" font-size="9.5" font-weight="600">JavaScript · 5%</text>
+      </g>
+    </g>
+
+    <!-- Orbit 5: TypeScript (5%) -->
+    <g>
+      <animateMotion path="M 1056.0,340.0 A 456.0,196.0 0 1,0 144.0,340.0 A 456.0,196.0 0 1,0 1056.0,340.0" dur="78s" begin="-32.76s" repeatCount="indefinite" />
+      
+        <ellipse cx="0" cy="0" rx="34.0" ry="16.3" fill="none" stroke="#F6E7C8" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.26" />
+        <g>
+          <animateMotion path="M 34.0,0.0 A 34.0,16.3 0 1,0 -34.0,0.0 A 34.0,16.3 0 1,0 34.0,0.0" dur="10.2s" begin="-1.8s" repeatCount="indefinite" />
+          <circle cx="0" cy="0" r="3.4" fill="#F6E7C8" stroke="#D9622B" stroke-width="1" />
+          <text x="6" y="3" fill="#F6E7C8" fill-opacity="0.92" font-family="'JetBrains Mono','Fira Code',monospace" font-size="8.8" stroke="#1D1020" stroke-width="2.4" paint-order="stroke">SheetFill</text>
+        </g>
+        <ellipse cx="0" cy="0" rx="45.0" ry="21.6" fill="none" stroke="#F6E7C8" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.26" />
+        <g>
+          <animateMotion path="M 45.0,0.0 A 45.0,21.6 0 1,0 -45.0,0.0 A 45.0,21.6 0 1,0 45.0,0.0" dur="14.7s" begin="-10.3s" repeatCount="indefinite" />
+          <circle cx="0" cy="0" r="3.4" fill="#F6E7C8" stroke="#D9622B" stroke-width="1" />
+          <text x="6" y="3" fill="#F6E7C8" fill-opacity="0.92" font-family="'JetBrains Mono','Fira Code',monospace" font-size="8.8" stroke="#1D1020" stroke-width="2.4" paint-order="stroke">PortfolioNew</text>
+        </g>
+      
+      <!-- Subtle planetary aura -->
+      <circle cx="0" cy="0" r="22" fill="#4C7BB0" opacity="0.22" />
+      <!-- Planet body -->
+      <circle cx="0" cy="0" r="17" fill="url(#planetGrad4)" stroke="#F6E7C8" stroke-opacity="0.45" stroke-width="1" />
+      <ellipse cx="0" cy="-3.7" rx="14.6" ry="3.1" fill="#D8E4F8" opacity="0.22" /><ellipse cx="0" cy="4.8" rx="13.9" ry="2.7" fill="#1E2E4A" opacity="0.28" />
+      
+      <!-- Language glyph -->
+      <text x="0" y="3.8" text-anchor="middle" fill="#FFFDF7" font-family="'JetBrains Mono','Fira Code',monospace" font-size="10.5" font-weight="700" stroke="#1D1020" stroke-width="1.6" paint-order="stroke">TS</text>
+      <!-- Planet HUD tag -->
+      <g transform="translate(-55.0, 26)">
+        <rect x="0" y="0" width="110" height="17" rx="4" fill="#1D1020" fill-opacity="0.88" stroke="#4A2F1F" stroke-width="1" />
+        <text x="55.0" y="11.6" text-anchor="middle" fill="#F6E7C8" font-family="'JetBrains Mono','Fira Code',monospace" font-size="9.5" font-weight="600">TypeScript · 5%</text>
+      </g>
+    </g>
+
+    <!-- Orbit 6: Dart (3%) -->
+    <g>
+      <animateMotion path="M 1124.0,340.0 A 524.0,225.0 0 1,0 76.0,340.0 A 524.0,225.0 0 1,0 1124.0,340.0" dur="94s" begin="-81.78s" repeatCount="indefinite" />
+      
+        <ellipse cx="0" cy="0" rx="31.0" ry="14.9" fill="none" stroke="#F6E7C8" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.26" />
+        <g>
+          <animateMotion path="M 31.0,0.0 A 31.0,14.9 0 1,0 -31.0,0.0 A 31.0,14.9 0 1,0 31.0,0.0" dur="11.0s" begin="-2.0s" repeatCount="indefinite" />
+          <circle cx="0" cy="0" r="3.4" fill="#F6E7C8" stroke="#D9622B" stroke-width="1" />
+          <text x="6" y="3" fill="#F6E7C8" fill-opacity="0.92" font-family="'JetBrains Mono','Fira Code',monospace" font-size="8.8" stroke="#1D1020" stroke-width="2.4" paint-order="stroke">Smriti</text>
+        </g>
+      
+      <!-- Subtle planetary aura -->
+      <circle cx="0" cy="0" r="19" fill="#C47A4A" opacity="0.22" />
+      <!-- Planet body -->
+      <circle cx="0" cy="0" r="14" fill="url(#planetGrad5)" stroke="#F6E7C8" stroke-opacity="0.45" stroke-width="1" />
+      
+      
+      <!-- Language glyph -->
+      <text x="0" y="3.2" text-anchor="middle" fill="#FFFDF7" font-family="'JetBrains Mono','Fira Code',monospace" font-size="8.8" font-weight="700" stroke="#1D1020" stroke-width="1.6" paint-order="stroke">Dart</text>
+      <!-- Planet HUD tag -->
+      <g transform="translate(-36.0, 23)">
+        <rect x="0" y="0" width="72" height="17" rx="4" fill="#1D1020" fill-opacity="0.88" stroke="#4A2F1F" stroke-width="1" />
+        <text x="36.0" y="11.6" text-anchor="middle" fill="#F6E7C8" font-family="'JetBrains Mono','Fira Code',monospace" font-size="9.5" font-weight="600">Dart · 3%</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Shooting Comets (Recent Pushes) -->
+  <g id="comets">
+    
+    <g>
+      <animateMotion path="M 130,78 L 525,198" dur="14s" begin="-2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.82;1" dur="14s" begin="-2s" repeatCount="indefinite" />
+      <!-- Glowing comet tail rotated along trajectory -->
+      <g transform="rotate(16.9)">
+        <line x1="-115" y1="0" x2="0" y2="0" stroke="url(#cometTailGrad)" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="-60" y1="0" x2="0" y2="0" stroke="#F6E7C8" stroke-width="1.1" stroke-opacity="0.85" stroke-linecap="round" />
+      </g>
+      <!-- Comet glowing head -->
+      <circle cx="0" cy="0" r="6.5" fill="#F2A541" opacity="0.35" />
+      <circle cx="0" cy="0" r="3.2" fill="#FFF8E7" />
+      <!-- Crisp push label pill -->
+      <g transform="translate(10, -18)">
+        <rect x="0" y="0" width="88" height="18" rx="4" fill="#1D1020" fill-opacity="0.86" stroke="#D9622B" stroke-width="0.9" />
+        <text x="8" y="12.2" fill="#F6E7C8" font-family="'JetBrains Mono','Fira Code',monospace" font-size="9.8" font-weight="600">☄ AlbertTree</text>
+      </g>
+    </g>
+
+    <g>
+      <animateMotion path="M 1070,96 L 685,210" dur="17s" begin="-7s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.82;1" dur="17s" begin="-7s" repeatCount="indefinite" />
+      <!-- Glowing comet tail rotated along trajectory -->
+      <g transform="rotate(163.5)">
+        <line x1="-115" y1="0" x2="0" y2="0" stroke="url(#cometTailGrad)" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="-60" y1="0" x2="0" y2="0" stroke="#F6E7C8" stroke-width="1.1" stroke-opacity="0.85" stroke-linecap="round" />
+      </g>
+      <!-- Comet glowing head -->
+      <circle cx="0" cy="0" r="6.5" fill="#F2A541" opacity="0.35" />
+      <circle cx="0" cy="0" r="3.2" fill="#FFF8E7" />
+      <!-- Crisp push label pill -->
+      <g transform="translate(10, -18)">
+        <rect x="0" y="0" width="84" height="18" rx="4" fill="#1D1020" fill-opacity="0.86" stroke="#D9622B" stroke-width="0.9" />
+        <text x="8" y="12.2" fill="#F6E7C8" font-family="'JetBrains Mono','Fira Code',monospace" font-size="9.8" font-weight="600">☄ NovaCPP</text>
+      </g>
+    </g>
+
+    <g>
+      <animateMotion path="M 95,455 L 395,588" dur="19s" begin="-11s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.82;1" dur="19s" begin="-11s" repeatCount="indefinite" />
+      <!-- Glowing comet tail rotated along trajectory -->
+      <g transform="rotate(23.9)">
+        <line x1="-115" y1="0" x2="0" y2="0" stroke="url(#cometTailGrad)" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="-60" y1="0" x2="0" y2="0" stroke="#F6E7C8" stroke-width="1.1" stroke-opacity="0.85" stroke-linecap="round" />
+      </g>
+      <!-- Comet glowing head -->
+      <circle cx="0" cy="0" r="6.5" fill="#F2A541" opacity="0.35" />
+      <circle cx="0" cy="0" r="3.2" fill="#FFF8E7" />
+      <!-- Crisp push label pill -->
+      <g transform="translate(10, -18)">
+        <rect x="0" y="0" width="170" height="18" rx="4" fill="#1D1020" fill-opacity="0.86" stroke="#D9622B" stroke-width="0.9" />
+        <text x="8" y="12.2" fill="#F6E7C8" font-family="'JetBrains Mono','Fira Code',monospace" font-size="9.8" font-weight="600">☄ backend-basic-login-S…</text>
+      </g>
+    </g>
+
+    <g>
+      <animateMotion path="M 1105,435 L 795,582" dur="16s" begin="-4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.82;1" dur="16s" begin="-4s" repeatCount="indefinite" />
+      <!-- Glowing comet tail rotated along trajectory -->
+      <g transform="rotate(154.6)">
+        <line x1="-115" y1="0" x2="0" y2="0" stroke="url(#cometTailGrad)" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="-60" y1="0" x2="0" y2="0" stroke="#F6E7C8" stroke-width="1.1" stroke-opacity="0.85" stroke-linecap="round" />
+      </g>
+      <!-- Comet glowing head -->
+      <circle cx="0" cy="0" r="6.5" fill="#F2A541" opacity="0.35" />
+      <circle cx="0" cy="0" r="3.2" fill="#FFF8E7" />
+      <!-- Crisp push label pill -->
+      <g transform="translate(10, -18)">
+        <rect x="0" y="0" width="115" height="18" rx="4" fill="#1D1020" fill-opacity="0.86" stroke="#D9622B" stroke-width="0.9" />
+        <text x="8" y="12.2" fill="#F6E7C8" font-family="'JetBrains Mono','Fira Code',monospace" font-size="9.8" font-weight="600">☄ GoogleGamesBot</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Top-Left Observatory Header -->
+  <g transform="translate(32, 34)">
+    <text x="0" y="14" fill="#F2A541" font-family="'JetBrains Mono','Fira Code',monospace" font-size="14" font-weight="700" letter-spacing="2.2">AUTUMN OBSERVATORY · @CFRADAR</text>
+    <text x="0" y="32" fill="#F6E7C8" fill-opacity="0.78" font-family="'JetBrains Mono','Fira Code',monospace" font-size="10.5" letter-spacing="0.8">ANURAG YADAV · SYSTEMS &amp; FULL-STACK · GSOC 2027</text>
+  </g>
+
+  <!-- Top-Right Live Telemetry Pills -->
+  <g transform="translate(768, 28)">
+    <rect x="0" y="0" width="128" height="26" rx="6" fill="#2B1B2E" fill-opacity="0.9" stroke="#4A2F1F" stroke-width="1" />
+    <text x="64" y="16.5" text-anchor="middle" fill="#F2A541" font-family="'JetBrains Mono','Fira Code',monospace" font-size="10.5" font-weight="600">38 PUBLIC REPOS</text>
+
+    <rect x="138" y="0" width="112" height="26" rx="6" fill="#2B1B2E" fill-opacity="0.9" stroke="#4A2F1F" stroke-width="1" />
+    <text x="194" y="16.5" text-anchor="middle" fill="#E0B83A" font-family="'JetBrains Mono','Fira Code',monospace" font-size="10.5" font-weight="600">★ 14 STARS</text>
+
+    <rect x="260" y="0" width="138" height="26" rx="6" fill="#2B1B2E" fill-opacity="0.9" stroke="#D9622B" stroke-width="1" />
+    <text x="329" y="16.5" text-anchor="middle" fill="#F6E7C8" font-family="'JetBrains Mono','Fira Code',monospace" font-size="10.5" font-weight="600">SYNC · DEC 26, 2026</text>
+  </g>
+
+  <!-- Bottom-Left Portfolio Signature -->
+  <g transform="translate(32, 628)">
+    <text x="0" y="0" fill="#9FB067" font-family="'JetBrains Mono','Fira Code',monospace" font-size="10.5" letter-spacing="0.6">portfolio-autumn-psi.vercel.app  ·  IET-DAVV, Indore</text>
+  </g>
+
+  <!-- Bottom-Right Legend -->
+  <g transform="translate(1168, 628)">
+    <text x="0" y="0" text-anchor="end" fill="#F6E7C8" fill-opacity="0.82" font-family="'JetBrains Mono','Fira Code',monospace" font-size="10.5">☀ core = @CfRadar  ·  🪐 planets = languages  ·  ☾ moons = repos  ·  ☄ comets = recent pushes</text>
+  </g>
+</svg>
