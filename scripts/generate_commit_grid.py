@@ -297,9 +297,13 @@ def render_header_svg(stats: dict) -> str:
     for r, row in enumerate(AVATAR_GRID):
         for c, ch in enumerate(row):
             lvl = int(ch)
+            anim_attr = ""
+            if lvl >= 3:
+                delay = ((r * 3 + c * 5) % 16) * 0.22
+                anim_attr = f' class="px-pulse" style="animation-delay:{delay:.2f}s"'
             mosaic.append(
                 f'<rect x="{ax0 + c * step:.1f}" y="{ay0 + r * step:.1f}" '
-                f'width="{cell}" height="{cell}" rx="2" fill="{GREEN_LEVELS[lvl]}" />'
+                f'width="{cell}" height="{cell}" rx="2" fill="{GREEN_LEVELS[lvl]}"{anim_attr} />'
             )
 
     # Pixel-font "Anurag Yadav" on right
@@ -322,14 +326,19 @@ def render_header_svg(stats: dict) -> str:
         for r in range(7):
             lit = (c < len(px_cols)) and px_cols[c][r]
             if lit:
-                # Subtle bright variation across rows
+                # Subtle bright variation across rows + wave shimmer
                 fill = GREEN_LEVELS[4] if (r + c) % 3 != 0 else GREEN_LEVELS[3]
+                delay = (c * 0.045) + (r * 0.03)
+                banner_cells.append(
+                    f'<rect x="{bx0 + c * bstep:.1f}" y="{by0 + r * bstep:.1f}" '
+                    f'width="{bcell}" height="{bcell}" rx="1.6" fill="{fill}" '
+                    f'class="name-wave" style="animation-delay:{delay:.2f}s" />'
+                )
             else:
-                fill = "#111f15"
-            banner_cells.append(
-                f'<rect x="{bx0 + c * bstep:.1f}" y="{by0 + r * bstep:.1f}" '
-                f'width="{bcell}" height="{bcell}" rx="1.6" fill="{fill}" />'
-            )
+                banner_cells.append(
+                    f'<rect x="{bx0 + c * bstep:.1f}" y="{by0 + r * bstep:.1f}" '
+                    f'width="{bcell}" height="{bcell}" rx="1.6" fill="#111f15" />'
+                )
 
     # Legend under dot-matrix name
     lx = bx0 + total_cols * bstep - 102
@@ -340,9 +349,18 @@ def render_header_svg(stats: dict) -> str:
     legend.append(f'<text x="{lx + 58}" y="{ly + 7}" fill="{TEXT_MUTED}" font-family="monospace" font-size="10">More</text>')
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="{esc(stats['name'])}, @{esc(USERNAME.lower())}">
+  <style>
+    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    @keyframes nameWave {{ 0%, 100% {{ opacity: 0.72; }} 50% {{ opacity: 1; }} }}
+    @keyframes pxPulse {{ 0%, 100% {{ opacity: 0.78; }} 50% {{ opacity: 1; }} }}
+    .cursor {{ animation: blink 1.1s step-end infinite; }}
+    .name-wave {{ animation: nameWave 2.8s ease-in-out infinite; }}
+    .px-pulse {{ animation: pxPulse 3.6s ease-in-out infinite; }}
+  </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   <g id="avatarMosaic">{"".join(mosaic)}</g>
   <text x="304" y="45" fill="{TEXT_MUTED}" font-family="'JetBrains Mono','Fira Code',monospace" font-size="13">~/{esc(USERNAME.lower())} $ whoami</text>
+  <rect x="454" y="34" width="7.5" height="13" rx="1" fill="{GREEN_LEVELS[4]}" class="cursor" />
   <g id="pixelName">{"".join(banner_cells)}</g>
   <g id="legend">{"".join(legend)}</g>
   <text x="304" y="182" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700">Systems &amp; Full-Stack Developer</text>
@@ -363,6 +381,14 @@ def render_about_svg(stats: dict, streaks: dict) -> str:
     year = datetime.now(timezone.utc).year
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="About {esc(stats['name'])}">
+  <style>
+    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    @keyframes nodeGlow {{ 0%, 100% {{ opacity: 0.55; }} 50% {{ opacity: 1; }} }}
+    .cursor {{ animation: blink 1.1s step-end infinite; }}
+    .n1 {{ animation: nodeGlow 2.4s ease-in-out infinite; }}
+    .n2 {{ animation: nodeGlow 2.4s ease-in-out 0.8s infinite; }}
+    .n3 {{ animation: nodeGlow 2.4s ease-in-out 1.6s infinite; }}
+  </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   {mini_grid_icon(24, 22)}
   <text x="46" y="34" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">About</text>
@@ -370,12 +396,13 @@ def render_about_svg(stats: dict, streaks: dict) -> str:
 
   <rect x="24" y="54" width="{w - 48}" height="136" rx="10" fill="{BG_INNER}" stroke="{BORDER_SUBTLE}" stroke-width="1.2" />
   <text x="44" y="80" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12.5">$ git log --graph --oneline --decorate</text>
+  <rect x="336" y="69" width="7" height="12.5" rx="1" fill="{GREEN_LEVELS[4]}" class="cursor" />
 
   <!-- Vertical Git Graph Rail -->
   <line x1="51" y1="104" x2="51" y2="168" stroke="{GREEN_LEVELS[2]}" stroke-width="2.2" />
 
   <!-- Commit 1 -->
-  <rect x="45" y="98" width="12" height="12" rx="2.5" fill="{GREEN_LEVELS[4]}" />
+  <rect x="45" y="98" width="12" height="12" rx="2.5" fill="{GREEN_LEVELS[4]}" class="n1" />
   <text x="72" y="109" font-family="'JetBrains Mono',monospace" font-size="13.5">
     <tspan fill="{GREEN_LEVELS[3]}">83113fe</tspan>
     <tspan fill="{GREEN_LEVELS[4]}">  (HEAD -&gt; main)</tspan>
@@ -384,7 +411,7 @@ def render_about_svg(stats: dict, streaks: dict) -> str:
   <text x="{w - 44}" y="109" text-anchor="end" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12">{year}</text>
 
   <!-- Commit 2 -->
-  <rect x="45" y="129" width="12" height="12" rx="2.5" fill="{GREEN_LEVELS[3]}" />
+  <rect x="45" y="129" width="12" height="12" rx="2.5" fill="{GREEN_LEVELS[3]}" class="n2" />
   <text x="72" y="140" font-family="'JetBrains Mono',monospace" font-size="13.5">
     <tspan fill="{GREEN_LEVELS[3]}">b32658f</tspan>
     <tspan fill="{TEXT_PRIMARY}">  {total_c} contributions in the last year · Open-Source Maintainer</tspan>
@@ -392,7 +419,7 @@ def render_about_svg(stats: dict, streaks: dict) -> str:
   <text x="{w - 44}" y="140" text-anchor="end" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12">last 12 months</text>
 
   <!-- Commit 3 -->
-  <rect x="45" y="160" width="12" height="12" rx="2.5" fill="{GREEN_LEVELS[2]}" />
+  <rect x="45" y="160" width="12" height="12" rx="2.5" fill="{GREEN_LEVELS[2]}" class="n3" />
   <text x="72" y="171" font-family="'JetBrains Mono',monospace" font-size="13.5">
     <tspan fill="{GREEN_LEVELS[3]}">8f23b5b</tspan>
     <tspan fill="{TEXT_PRIMARY}">  Longest streak: {longest} days · Building NovaCPP &amp; targeting GSoC 2027</tspan>
@@ -426,7 +453,7 @@ def render_stats_svg(stats: dict, streaks: dict) -> str:
     for bx in range(30, w - 30, 8):
         bars.append(f'<rect x="{bx}" y="{base_y + 4}" width="4" height="4" rx="1" fill="#172c1c" />')
 
-    for (label, val), cx in zip(items, col_centers):
+    for col_idx, ((label, val), cx) in enumerate(zip(items, col_centers)):
         ratio = math.log10(max(val, 1) + 1) / max_log
         rows = max(2, min(max_rows, round(ratio * max_rows)))
         x0 = cx - (3 * sq + 2 * gap) / 2.0
@@ -435,9 +462,11 @@ def render_stats_svg(stats: dict, streaks: dict) -> str:
             # Gradient from dark green at bottom to bright green at top
             lvl_idx = min(4, 1 + int(3.5 * r / max(rows - 1, 1)))
             fill = GREEN_LEVELS[lvl_idx]
+            delay = col_idx * 0.28 + r * 0.12
             for c in range(3):
                 bars.append(
-                    f'<rect x="{x0 + c * step:.1f}" y="{ry:.1f}" width="{sq}" height="{sq}" rx="2" fill="{fill}" />'
+                    f'<rect x="{x0 + c * step:.1f}" y="{ry:.1f}" width="{sq}" height="{sq}" rx="2" fill="{fill}" '
+                    f'class="bar-cell" style="animation-delay:{delay:.2f}s" />'
                 )
         top_y = base_y - rows * step - 10
         bars.append(
@@ -450,6 +479,10 @@ def render_stats_svg(stats: dict, streaks: dict) -> str:
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="GitHub Stats">
+  <style>
+    @keyframes barWave {{ 0%, 100% {{ opacity: 0.72; }} 45% {{ opacity: 1; }} }}
+    .bar-cell {{ animation: barWave 3.2s ease-in-out infinite; }}
+  </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   {mini_grid_icon(22, 22)}
   <text x="44" y="34" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">Stats</text>
@@ -481,9 +514,11 @@ def render_langs_svg(stats: dict) -> str:
     for i, col in enumerate(cells_color):
         r = i // 10
         c = i % 10
+        delay = (r + c) * 0.11
         grid_rects.append(
             f'<rect x="{gx0 + c * step:.1f}" y="{gy0 + r * step:.1f}" '
-            f'width="{sq}" height="{sq}" rx="2.5" fill="{col}" />'
+            f'width="{sq}" height="{sq}" rx="2.5" fill="{col}" '
+            f'class="waffle-cell" style="animation-delay:{delay:.2f}s" />'
         )
 
     # Right-side legend
@@ -500,6 +535,10 @@ def render_langs_svg(stats: dict) -> str:
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Most used languages">
+  <style>
+    @keyframes waffleShimmer {{ 0%, 100% {{ opacity: 0.78; }} 50% {{ opacity: 1; }} }}
+    .waffle-cell {{ animation: waffleShimmer 3.4s ease-in-out infinite; }}
+  </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   {mini_grid_icon(22, 22)}
   <text x="44" y="34" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">Languages</text>
@@ -544,8 +583,13 @@ def render_contributions_svg(contribs: list, streaks: dict) -> str:
         y = gy0 + row * step
         is_streak = bool(long_start and long_end and long_start <= d["date"] <= long_end)
         stroke_attr = f' stroke="{TEXT_PRIMARY}" stroke-width="1.1"' if is_streak else ""
+        anim_attr = ""
+        if is_streak:
+            anim_attr = f' class="streak-cell" style="animation-delay:{(row * 0.14):.2f}s"'
+        elif lvl >= 2:
+            anim_attr = f' class="heat-cell" style="animation-delay:{(col * 0.06):.2f}s"'
         cells.append(
-            f'<rect x="{x:.1f}" y="{y:.1f}" width="{sq}" height="{sq}" rx="2" fill="{GREEN_LEVELS[lvl]}"{stroke_attr} />'
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{sq}" height="{sq}" rx="2" fill="{GREEN_LEVELS[lvl]}"{stroke_attr}{anim_attr} />'
         )
         if row == 0:
             ym = d["date"][:7]
@@ -582,6 +626,12 @@ def render_contributions_svg(contribs: list, streaks: dict) -> str:
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Contribution graph">
+  <style>
+    @keyframes heatPulse {{ 0%, 100% {{ opacity: 0.78; }} 50% {{ opacity: 1; }} }}
+    @keyframes streakGlow {{ 0%, 100% {{ opacity: 0.7; }} 50% {{ opacity: 1; }} }}
+    .heat-cell {{ animation: heatPulse 4.2s ease-in-out infinite; }}
+    .streak-cell {{ animation: streakGlow 2.0s ease-in-out infinite; }}
+  </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   {mini_grid_icon(24, 22)}
   <text x="46" y="34" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">Contributions</text>
@@ -624,9 +674,14 @@ def render_projects_header_svg() -> str:
     levels = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 3, 2, 1, 0]
     for i, lvl in enumerate(levels):
         trail.append(
-            f'<rect x="{640 + i * 13}" y="25" width="9.5" height="9.5" rx="2" fill="{GREEN_LEVELS[lvl]}" />'
+            f'<rect x="{640 + i * 13}" y="25" width="9.5" height="9.5" rx="2" fill="{GREEN_LEVELS[lvl]}" '
+            f'class="scan" style="animation-delay:{i * 0.12:.2f}s" />'
         )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Projects">
+  <style>
+    @keyframes scanWave {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
+    .scan {{ animation: scanWave 2.4s ease-in-out infinite; }}
+  </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   {mini_grid_icon(24, 24)}
   <text x="46" y="36" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">Projects</text>
@@ -668,15 +723,23 @@ def render_project_card_svg(proj: dict) -> str:
     line1 = esc(lines[0]) if len(lines) > 0 else ""
     line2 = esc(lines[1]) if len(lines) > 1 else ""
 
-    # 3x3 decorative green pixel icon top-right
+    # 3x3 decorative green pixel icon top-right (animated matrix ripple)
     pix = []
     shades = [2, 3, 4, 3, 4, 3, 4, 3, 2]
     for i, s in enumerate(shades):
         px = 400 + (i % 3) * 10
         py = 24 + (i // 3) * 10
-        pix.append(f'<rect x="{px}" y="{py}" width="7.5" height="7.5" rx="1.5" fill="{GREEN_LEVELS[s]}" />')
+        delay = ((i % 3) + (i // 3)) * 0.22
+        pix.append(
+            f'<rect x="{px}" y="{py}" width="7.5" height="7.5" rx="1.5" fill="{GREEN_LEVELS[s]}" '
+            f'class="card-pix" style="animation-delay:{delay:.2f}s" />'
+        )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="{esc(name)}">
+  <style>
+    @keyframes pixRipple {{ 0%, 100% {{ opacity: 0.45; }} 50% {{ opacity: 1; }} }}
+    .card-pix {{ animation: pixRipple 2.4s ease-in-out infinite; }}
+  </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   <!-- Repo bookmark icon -->
   <path d="M26 26 h12 v18 l-6-4 l-6 4 z" fill="none" stroke="{GREEN_LEVELS[3]}" stroke-width="1.8" stroke-linejoin="round" />
@@ -697,12 +760,17 @@ def render_project_card_svg(proj: dict) -> str:
 def render_footer_svg() -> str:
     w, h = 920, 56
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="git push origin main">
+  <style>
+    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    .cursor {{ animation: blink 1.1s step-end infinite; }}
+  </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   <text x="26" y="33" font-family="'JetBrains Mono',monospace" font-size="13">
     <tspan fill="{GREEN_LEVELS[4]}">$ </tspan>
     <tspan fill="{TEXT_PRIMARY}">git push origin main</tspan>
     <tspan fill="{TEXT_MUTED}">  —  Everything up-to-date</tspan>
   </text>
+  <rect x="406" y="22" width="7" height="12.5" rx="1" fill="{GREEN_LEVELS[4]}" class="cursor" />
   <text x="{w - 26}" y="33" text-anchor="end" fill="{GREEN_LEVELS[3]}" font-family="'JetBrains Mono',monospace" font-size="12">portfolio-autumn-psi.vercel.app  ·  GSoC 2027</text>
 </svg>
 """
