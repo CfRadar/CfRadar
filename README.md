@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/tech-stack.svg" width="100%" alt="Tech Stack — C++, Frameworks, ML & Tooling" />
+  <img src="./assets/stack.svg" width="100%" alt="Tech Stack" />
 </p>
 
 <p align="center">

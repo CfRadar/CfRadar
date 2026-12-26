@@ -477,7 +477,6 @@ def render_tech_stack_svg() -> str:
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   {mini_grid_icon(24, 22)}
   <text x="46" y="34" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">Tech Stack</text>
-  <text x="144" y="34" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12.5">c++ · frameworks · ml · tooling</text>
   {"".join(scan)}
   {"".join(tiles)}
 </svg>
@@ -967,7 +966,7 @@ def main():
     streaks = compute_streaks(contribs)
 
     write_svg("header.svg", render_header_svg(stats))
-    write_svg("tech-stack.svg", render_tech_stack_svg())
+    write_svg("stack.svg", render_tech_stack_svg())
     write_svg("grid-contributions.svg", render_contributions_svg(contribs, streaks))
     write_svg("maple-grove.svg", render_maple_grove_svg())
     for i, proj in enumerate(stats["projects"][:4]):
