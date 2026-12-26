@@ -845,8 +845,6 @@ def main():
 
     write_svg("header.svg", render_header_svg(stats))
     write_svg("tech-stack.svg", render_tech_stack_svg())
-    write_svg("grid-stats.svg", render_stats_svg(stats, streaks))
-    write_svg("grid-langs.svg", render_langs_svg(stats))
     write_svg("grid-contributions.svg", render_contributions_svg(contribs, streaks))
     write_svg("grid-projects.svg", render_projects_header_svg())
     for i, proj in enumerate(stats["projects"][:4]):

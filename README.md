@@ -9,11 +9,6 @@
 </p>
 
 <p align="center">
-  <img src="./assets/grid-stats.svg" width="49%" alt="GitHub stats: commits, pull requests, issues, stars and repositories" />
-  <img src="./assets/grid-langs.svg" width="49%" alt="Most used languages" />
-</p>
-
-<p align="center">
   <img src="./assets/grid-contributions.svg" width="100%" alt="Contribution graph with current and longest streak" />
 </p>
 
