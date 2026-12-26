@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 178" width="100%" role="img" aria-label="Portfolio and Links — Maple Grove">
+  <defs>
+    <clipPath id="groveClip">
+      <rect x="336" y="12" width="564" height="154" rx="10" />
+    </clipPath>
+    <linearGradient id="groveSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#130d16" />
+      <stop offset="65%" stop-color="#0b140d" />
+      <stop offset="100%" stop-color="#070f09" />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="918" height="176" rx="14" fill="#0b140d" stroke="#18301e" stroke-width="1.5" />
+
+  <!-- Left Info Column -->
+  <rect x="24" y="24" width="5.5" height="5.5" rx="1.2" fill="#006d32" /><rect x="31" y="24" width="5.5" height="5.5" rx="1.2" fill="#39d353" /><rect x="24" y="31" width="5.5" height="5.5" rx="1.2" fill="#39d353" /><rect x="31" y="31" width="5.5" height="5.5" rx="1.2" fill="#26a641" />
+  <text x="46" y="36" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">Portfolio &amp; Links</text>
+  <text x="24" y="64" fill="#39d353" font-family="'JetBrains Mono',monospace" font-size="12.5" font-weight="600">portfolio-autumn-psi.vercel.app ↗</text>
+
+  <g transform="translate(24, 86)" font-family="'JetBrains Mono',monospace" font-size="11.2">
+    <g transform="translate(6, 4)" fill="#f2a541"><path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.70)" /></g>
+    <text x="20" y="8" fill="#b8c7bc">Portfolio · LinkedIn</text>
+    <g transform="translate(6, 26)" fill="#d9622b"><path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.70)" /></g>
+    <text x="20" y="30" fill="#b8c7bc">Codeforces · LeetCode</text>
+    <g transform="translate(6, 48)" fill="#39d353"><path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.70)" /></g>
+    <text x="20" y="52" fill="#b8c7bc">NovaCPP Documentation</text>
+  </g>
+
+  <!-- Wide Autumn Maple Grove Box -->
+  <rect x="336" y="12" width="564" height="154" rx="10" fill="url(#groveSky)" stroke="#142719" stroke-width="1.2" />
+  <g clip-path="url(#groveClip)">
+    
+    <g transform="translate(432, 152) scale(0.92)">
+      <!-- Trunk & Branches -->
+      <rect x="-6" y="-58" width="12" height="58" rx="2" fill="#4a2f1f" />
+      <rect x="-3" y="-56" width="4" height="56" rx="1" fill="#6b4228" />
+      <path d="M-4,-38 L-24,-58 L-19,-62 L-2,-44 Z" fill="#4a2f1f" />
+      <path d="M4,-42 L24,-60 L20,-64 L2,-48 Z" fill="#4a2f1f" />
+      <!-- Layered Autumn Maple Canopy -->
+      <circle cx="-26" cy="-68" r="24" fill="#6e1f14" opacity="0.92" />
+      <circle cx="26" cy="-70" r="23" fill="#6e1f14" opacity="0.92" />
+      <circle cx="0" cy="-90" r="30" fill="#a8321f" opacity="0.95" />
+      <circle cx="-18" cy="-82" r="22" fill="#a8321f" opacity="0.95" />
+      <circle cx="18" cy="-80" r="22" fill="#d9622b" opacity="0.92" />
+      <circle cx="0" cy="-74" r="24" fill="#d9622b" opacity="0.9" />
+      <circle cx="-8" cy="-98" r="16" fill="#f2a541" opacity="0.82" />
+      <circle cx="12" cy="-94" r="14" fill="#e0b83a" opacity="0.78" />
+    </g>
+    <g transform="translate(618, 152) scale(1.06)">
+      <!-- Trunk & Branches -->
+      <rect x="-6" y="-58" width="12" height="58" rx="2" fill="#4a2f1f" />
+      <rect x="-3" y="-56" width="4" height="56" rx="1" fill="#6b4228" />
+      <path d="M-4,-38 L-24,-58 L-19,-62 L-2,-44 Z" fill="#4a2f1f" />
+      <path d="M4,-42 L24,-60 L20,-64 L2,-48 Z" fill="#4a2f1f" />
+      <!-- Layered Autumn Maple Canopy -->
+      <circle cx="-26" cy="-68" r="24" fill="#8f2c1a" opacity="0.92" />
+      <circle cx="26" cy="-70" r="23" fill="#8f2c1a" opacity="0.92" />
+      <circle cx="0" cy="-90" r="30" fill="#d9622b" opacity="0.95" />
+      <circle cx="-18" cy="-82" r="22" fill="#d9622b" opacity="0.95" />
+      <circle cx="18" cy="-80" r="22" fill="#f2a541" opacity="0.92" />
+      <circle cx="0" cy="-74" r="24" fill="#f2a541" opacity="0.9" />
+      <circle cx="-8" cy="-98" r="16" fill="#f2a541" opacity="0.82" />
+      <circle cx="12" cy="-94" r="14" fill="#e0b83a" opacity="0.78" />
+    </g>
+    <g transform="translate(808, 152) scale(0.95)">
+      <!-- Trunk & Branches -->
+      <rect x="-6" y="-58" width="12" height="58" rx="2" fill="#4a2f1f" />
+      <rect x="-3" y="-56" width="4" height="56" rx="1" fill="#6b4228" />
+      <path d="M-4,-38 L-24,-58 L-19,-62 L-2,-44 Z" fill="#4a2f1f" />
+      <path d="M4,-42 L24,-60 L20,-64 L2,-48 Z" fill="#4a2f1f" />
+      <!-- Layered Autumn Maple Canopy -->
+      <circle cx="-26" cy="-68" r="24" fill="#7a2316" opacity="0.92" />
+      <circle cx="26" cy="-70" r="23" fill="#7a2316" opacity="0.92" />
+      <circle cx="0" cy="-90" r="30" fill="#d9622b" opacity="0.95" />
+      <circle cx="-18" cy="-82" r="22" fill="#d9622b" opacity="0.95" />
+      <circle cx="18" cy="-80" r="22" fill="#e0b83a" opacity="0.92" />
+      <circle cx="0" cy="-74" r="24" fill="#e0b83a" opacity="0.9" />
+      <circle cx="-8" cy="-98" r="16" fill="#f2a541" opacity="0.82" />
+      <circle cx="12" cy="-94" r="14" fill="#e0b83a" opacity="0.78" />
+    </g>
+    <rect x="348" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="358" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="368" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="378" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="388" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="398" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="408" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="418" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="428" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="438" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="448" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="458" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="468" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="478" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="488" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="498" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="508" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="518" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="528" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="538" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="548" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="558" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="568" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="578" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="588" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="598" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="608" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="618" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="628" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="638" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="648" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="658" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="668" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="678" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="688" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="698" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="708" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="718" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="728" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="738" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="748" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="758" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="768" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="778" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="788" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="798" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="808" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="818" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="828" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="838" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="848" y="152" width="8" height="6" rx="1.2" fill="#0e4429" /><rect x="858" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" /><rect x="868" y="152" width="8" height="6" rx="1.2" fill="#4a2f1f" /><rect x="878" y="152" width="8" height="6" rx="1.2" fill="#1a2e1e" />
+    <rect x="372" y="150" width="5" height="3" rx="1" fill="#d9622b" opacity="0.85" /><rect x="428" y="151" width="5" height="3" rx="1" fill="#f2a541" opacity="0.85" /><rect x="492" y="150" width="5" height="3" rx="1" fill="#a8321f" opacity="0.85" /><rect x="560" y="151" width="5" height="3" rx="1" fill="#e0b83a" opacity="0.85" /><rect x="638" y="150" width="5" height="3" rx="1" fill="#d9622b" opacity="0.85" /><rect x="714" y="151" width="5" height="3" rx="1" fill="#f2a541" opacity="0.85" /><rect x="792" y="150" width="5" height="3" rx="1" fill="#a8321f" opacity="0.85" /><rect x="854" y="151" width="5" height="3" rx="1" fill="#e0b83a" opacity="0.85" />
+    
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+        values="392,48; 406,78; 382,108; 400,140"
+        dur="7.4s" begin="-0.5s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;1;1;0.95;0" keyTimes="0;0.14;0.78;0.9;1"
+        dur="7.4s" begin="-0.5s" repeatCount="indefinite" />
+      <rect x="-40.8" y="-10" width="82" height="20" rx="5"
+        fill="#0b140d" fill-opacity="0.92" stroke="#f2a541" stroke-width="1.1" />
+      <g transform="translate(-29.8, 0)" fill="#f2a541">
+        <path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.78)" />
+      </g>
+      <text x="-20.8" y="3.5" fill="#f0f6fc"
+        font-family="'JetBrains Mono',monospace" font-size="9.6" font-weight="600">Portfolio</text>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+        values="494,48; 508,78; 484,108; 502,140"
+        dur="8.2s" begin="-3.1s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;1;1;0.95;0" keyTimes="0;0.14;0.78;0.9;1"
+        dur="8.2s" begin="-3.1s" repeatCount="indefinite" />
+      <rect x="-37.6" y="-10" width="75" height="20" rx="5"
+        fill="#0b140d" fill-opacity="0.92" stroke="#d9622b" stroke-width="1.1" />
+      <g transform="translate(-26.6, 0)" fill="#d9622b">
+        <path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.78)" />
+      </g>
+      <text x="-17.6" y="3.5" fill="#f0f6fc"
+        font-family="'JetBrains Mono',monospace" font-size="9.6" font-weight="600">LinkedIn</text>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+        values="596,48; 610,78; 586,108; 604,140"
+        dur="7.8s" begin="-5.4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;1;1;0.95;0" keyTimes="0;0.14;0.78;0.9;1"
+        dur="7.8s" begin="-5.4s" repeatCount="indefinite" />
+      <rect x="-44.0" y="-10" width="88" height="20" rx="5"
+        fill="#0b140d" fill-opacity="0.92" stroke="#e0b83a" stroke-width="1.1" />
+      <g transform="translate(-33.0, 0)" fill="#e0b83a">
+        <path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.78)" />
+      </g>
+      <text x="-24.0" y="3.5" fill="#f0f6fc"
+        font-family="'JetBrains Mono',monospace" font-size="9.6" font-weight="600">Codeforces</text>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+        values="706,48; 720,78; 696,108; 714,140"
+        dur="8.6s" begin="-1.8s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;1;1;0.95;0" keyTimes="0;0.14;0.78;0.9;1"
+        dur="8.6s" begin="-1.8s" repeatCount="indefinite" />
+      <rect x="-37.6" y="-10" width="75" height="20" rx="5"
+        fill="#0b140d" fill-opacity="0.92" stroke="#f2a541" stroke-width="1.1" />
+      <g transform="translate(-26.6, 0)" fill="#f2a541">
+        <path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.78)" />
+      </g>
+      <text x="-17.6" y="3.5" fill="#f0f6fc"
+        font-family="'JetBrains Mono',monospace" font-size="9.6" font-weight="600">LeetCode</text>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+        values="804,48; 818,78; 794,108; 812,140"
+        dur="8.0s" begin="-4.2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;1;1;0.95;0" keyTimes="0;0.14;0.78;0.9;1"
+        dur="8.0s" begin="-4.2s" repeatCount="indefinite" />
+      <rect x="-50.4" y="-10" width="101" height="20" rx="5"
+        fill="#0b140d" fill-opacity="0.92" stroke="#39d353" stroke-width="1.1" />
+      <g transform="translate(-39.4, 0)" fill="#39d353">
+        <path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.78)" />
+      </g>
+      <text x="-30.4" y="3.5" fill="#f0f6fc"
+        font-family="'JetBrains Mono',monospace" font-size="9.6" font-weight="600">NovaCPP Docs</text>
+    </g>
+    <g fill="#d9622b">
+      <animateTransform attributeName="transform" type="translate"
+        values="366,42; 356,76; 378,112; 362,146"
+        dur="6.2s" begin="-1.0s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.9;0.85;0" keyTimes="0;0.15;0.82;1"
+        dur="6.2s" begin="-1.0s" repeatCount="indefinite" />
+      <path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.65)" />
+    </g>
+    <g fill="#f2a541">
+      <animateTransform attributeName="transform" type="translate"
+        values="464,42; 454,76; 476,112; 460,146"
+        dur="7.0s" begin="-4.0s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.9;0.85;0" keyTimes="0;0.15;0.82;1"
+        dur="7.0s" begin="-4.0s" repeatCount="indefinite" />
+      <path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.65)" />
+    </g>
+    <g fill="#a8321f">
+      <animateTransform attributeName="transform" type="translate"
+        values="556,42; 546,76; 568,112; 552,146"
+        dur="6.6s" begin="-2.5s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.9;0.85;0" keyTimes="0;0.15;0.82;1"
+        dur="6.6s" begin="-2.5s" repeatCount="indefinite" />
+      <path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.65)" />
+    </g>
+    <g fill="#e0b83a">
+      <animateTransform attributeName="transform" type="translate"
+        values="666,42; 656,76; 678,112; 662,146"
+        dur="7.3s" begin="-5.1s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.9;0.85;0" keyTimes="0;0.15;0.82;1"
+        dur="7.3s" begin="-5.1s" repeatCount="indefinite" />
+      <path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.65)" />
+    </g>
+    <g fill="#d9622b">
+      <animateTransform attributeName="transform" type="translate"
+        values="760,42; 750,76; 772,112; 756,146"
+        dur="6.4s" begin="-0.8s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.9;0.85;0" keyTimes="0;0.15;0.82;1"
+        dur="6.4s" begin="-0.8s" repeatCount="indefinite" />
+      <path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.65)" />
+    </g>
+    <g fill="#f2a541">
+      <animateTransform attributeName="transform" type="translate"
+        values="862,42; 852,76; 874,112; 858,146"
+        dur="6.9s" begin="-3.4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.9;0.85;0" keyTimes="0;0.15;0.82;1"
+        dur="6.9s" begin="-3.4s" repeatCount="indefinite" />
+      <path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" transform="scale(0.65)" />
+    </g>
+  </g>
+</svg>

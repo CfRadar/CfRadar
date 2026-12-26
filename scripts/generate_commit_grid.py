@@ -723,90 +723,148 @@ def render_contributions_svg(contribs: list, streaks: dict) -> str:
 """
 
 
-def render_portfolio_banner_svg() -> str:
-    w, h = 920, 86
-    # Pixel ground tiles inside the mini stage (x: 470..892)
-    ground_tiles = []
-    for i in range(42):
-        gx = 472 + i * 10
-        col = GREEN_LEVELS[2] if i % 3 == 0 else (GREEN_LEVELS[1] if i % 2 == 0 else "#122618")
-        ground_tiles.append(f'<rect x="{gx}" y="66" width="8" height="6" rx="1.2" fill="{col}" />')
-
-    # Subtle twinkling pixel stars in stage sky
-    stage_stars = [
-        (505, 22, 0.0), (575, 18, 0.7), (645, 25, 1.4),
-        (720, 19, 0.4), (795, 24, 1.1), (860, 20, 1.8),
-    ]
-    stars_svg = "".join(
-        f'<rect x="{sx}" y="{sy}" width="3" height="3" rx="0.6" fill="{GREEN_LEVELS[3]}" '
-        f'class="star-tw" style="animation-delay:{d:.1f}s" />'
-        for sx, sy, d in stage_stars
+def maple_leaf_path(scale: float = 1.0) -> str:
+    """Crisp vector maple leaf centered around (0, 0)."""
+    return (
+        f'<path d="M 0,-7 L 1.6,-3.2 L 5.2,-4.6 L 3.8,-1.2 L 7,0.4 L 3.2,2.2 '
+        f'L 4.1,4.6 L 0.8,3.2 L 0.5,6.5 L -0.5,6.5 L -0.8,3.2 L -4.1,4.6 '
+        f'L -3.2,2.2 L -7,0.4 L -3.8,-1.2 L -5.2,-4.6 L -1.6,-3.2 Z" '
+        f'transform="scale({scale:.2f})" />'
     )
 
-    # Tiny 8-bit pixel character sprite (drawn around local origin 0,0, ~24x30px)
-    # Walks smoothly across the mini stage chasing a glowing pixel pointer
-    character_svg = f"""
+
+def render_maple_grove_svg() -> str:
+    w, h = 920, 178
+
+    # Wide right-side maple grove stage: x=336..900 (564px wide!), y=12..166 (154px tall)
+    sx, sy, sw, sh = 336, 12, 564, 154
+
+    # Ground strip made of autumn/forest pixel tiles
+    ground = []
+    for i in range(54):
+        gx = sx + 12 + i * 10
+        col = "#4a2f1f" if i % 4 == 0 else (GREEN_LEVELS[1] if i % 2 == 0 else "#1a2e1e")
+        ground.append(f'<rect x="{gx}" y="152" width="8" height="6" rx="1.2" fill="{col}" />')
+
+    # Fallen decorative leaves resting on the ground
+    fallen = [
+        (372, 150, "#d9622b"), (428, 151, "#f2a541"), (492, 150, "#a8321f"),
+        (560, 151, "#e0b83a"), (638, 150, "#d9622b"), (714, 151, "#f2a541"),
+        (792, 150, "#a8321f"), (854, 151, "#e0b83a"),
+    ]
+    fallen_svg = "".join(
+        f'<rect x="{fx}" y="{fy}" width="5" height="3" rx="1" fill="{fc}" opacity="0.85" />'
+        for fx, fy, fc in fallen
+    )
+
+    # 3 lush pixel-layered Autumn Maple Trees across the wide stage
+    def maple_tree(tx: float, scale: float, tint_a: str, tint_b: str, tint_c: str) -> str:
+        return f"""
+    <g transform="translate({tx}, 152) scale({scale:.2f})">
+      <!-- Trunk & Branches -->
+      <rect x="-6" y="-58" width="12" height="58" rx="2" fill="#4a2f1f" />
+      <rect x="-3" y="-56" width="4" height="56" rx="1" fill="#6b4228" />
+      <path d="M-4,-38 L-24,-58 L-19,-62 L-2,-44 Z" fill="#4a2f1f" />
+      <path d="M4,-42 L24,-60 L20,-64 L2,-48 Z" fill="#4a2f1f" />
+      <!-- Layered Autumn Maple Canopy -->
+      <circle cx="-26" cy="-68" r="24" fill="{tint_c}" opacity="0.92" />
+      <circle cx="26" cy="-70" r="23" fill="{tint_c}" opacity="0.92" />
+      <circle cx="0" cy="-90" r="30" fill="{tint_b}" opacity="0.95" />
+      <circle cx="-18" cy="-82" r="22" fill="{tint_b}" opacity="0.95" />
+      <circle cx="18" cy="-80" r="22" fill="{tint_a}" opacity="0.92" />
+      <circle cx="0" cy="-74" r="24" fill="{tint_a}" opacity="0.9" />
+      <circle cx="-8" cy="-98" r="16" fill="#f2a541" opacity="0.82" />
+      <circle cx="12" cy="-94" r="14" fill="#e0b83a" opacity="0.78" />
+    </g>"""
+
+    trees_svg = (
+        maple_tree(432, 0.92, "#d9622b", "#a8321f", "#6e1f14")
+        + maple_tree(618, 1.06, "#f2a541", "#d9622b", "#8f2c1a")
+        + maple_tree(808, 0.95, "#e0b83a", "#d9622b", "#7a2316")
+    )
+
+    # 5 labeled falling maple leaves (Portfolio, LinkedIn, Codeforces, LeetCode, NovaCPP Docs)
+    leaf_links = [
+        ("Portfolio", 392, "#f2a541", 7.4, -0.5),
+        ("LinkedIn", 494, "#d9622b", 8.2, -3.1),
+        ("Codeforces", 596, "#e0b83a", 7.8, -5.4),
+        ("LeetCode", 706, "#f2a541", 8.6, -1.8),
+        ("NovaCPP Docs", 804, "#39d353", 8.0, -4.2),
+    ]
+    falling_leaves_svg = []
+    for label, lx, col, dur, begin in leaf_links:
+        pill_w = max(68, len(label) * 6.4 + 24)
+        falling_leaves_svg.append(f"""
     <g>
       <animateTransform attributeName="transform" type="translate"
-        values="495,34; 830,34; 495,34" keyTimes="0; 0.5; 1"
-        dur="11s" repeatCount="indefinite" />
-      <g class="char-bob">
-        <!-- Hair / Hood -->
-        <rect x="4" y="0" width="12" height="4" rx="1" fill="#1b2e21" />
-        <rect x="2" y="4" width="16" height="4" rx="1" fill="#233d2b" />
-        <!-- Face -->
-        <rect x="4" y="8" width="12" height="7" rx="1" fill="#f6e7c8" />
-        <!-- Eyes -->
-        <rect x="7" y="10" width="2" height="2.5" fill="#0b140d" />
-        <rect x="12" y="10" width="2" height="2.5" fill="#0b140d" />
-        <!-- Scarf (autumn amber accent) -->
-        <rect x="3" y="15" width="14" height="3" rx="0.8" fill="#f2a541" />
-        <rect x="0" y="16" width="4" height="3" rx="0.8" fill="#d9622b" class="scarf-wave" />
-        <!-- Tunic / Body -->
-        <rect x="4" y="18" width="12" height="8" rx="1" fill="{GREEN_LEVELS[3]}" />
-        <rect x="7" y="19" width="6" height="6" rx="0.8" fill="{GREEN_LEVELS[4]}" />
-        <!-- Animated walking legs -->
-        <rect x="5" y="26" width="4" height="5" rx="0.8" fill="#18301e" class="leg-a" />
-        <rect x="11" y="26" width="4" height="5" rx="0.8" fill="#18301e" class="leg-b" />
+        values="{lx},48; {lx + 14},78; {lx - 10},108; {lx + 8},140"
+        dur="{dur}s" begin="{begin}s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;1;1;0.95;0" keyTimes="0;0.14;0.78;0.9;1"
+        dur="{dur}s" begin="{begin}s" repeatCount="indefinite" />
+      <rect x="{-pill_w / 2:.1f}" y="-10" width="{pill_w:.0f}" height="20" rx="5"
+        fill="#0b140d" fill-opacity="0.92" stroke="{col}" stroke-width="1.1" />
+      <g transform="translate({-pill_w / 2 + 11:.1f}, 0)" fill="{col}">
+        {maple_leaf_path(0.78)}
       </g>
-    </g>"""
+      <text x="{-pill_w / 2 + 20:.1f}" y="3.5" fill="{TEXT_PRIMARY}"
+        font-family="'JetBrains Mono',monospace" font-size="9.6" font-weight="600">{esc(label)}</text>
+    </g>""")
 
-    # Glowing pixel cursor target that leads the character
-    cursor_target_svg = f"""
-    <g>
+    # Extra tiny unlabelled drifting maple leaves for lush autumn motion
+    tiny_leaves = [
+        (366, "#d9622b", 6.2, -1.0),
+        (464, "#f2a541", 7.0, -4.0),
+        (556, "#a8321f", 6.6, -2.5),
+        (666, "#e0b83a", 7.3, -5.1),
+        (760, "#d9622b", 6.4, -0.8),
+        (862, "#f2a541", 6.9, -3.4),
+    ]
+    for tx, col, dur, begin in tiny_leaves:
+        falling_leaves_svg.append(f"""
+    <g fill="{col}">
       <animateTransform attributeName="transform" type="translate"
-        values="545,42; 865,42; 545,42" keyTimes="0; 0.5; 1"
-        dur="11s" repeatCount="indefinite" />
-      <polygon points="0,0 0,13 3.5,9.8 6.5,14.5 8.5,13.3 5.5,8.6 10,8.6" fill="{GREEN_LEVELS[4]}" stroke="#070f09" stroke-width="0.9" class="ptr-pulse" />
-    </g>"""
+        values="{tx},42; {tx - 10},76; {tx + 12},112; {tx - 4},146"
+        dur="{dur}s" begin="{begin}s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.9;0.85;0" keyTimes="0;0.15;0.82;1"
+        dur="{dur}s" begin="{begin}s" repeatCount="indefinite" />
+      {maple_leaf_path(0.65)}
+    </g>""")
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Portfolio — portfolio-autumn-psi.vercel.app">
-  <style>
-    @keyframes bob {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-2.5px); }} }}
-    @keyframes legA {{ 0%, 49% {{ transform: translateY(0px); }} 50%, 100% {{ transform: translateY(-2px); }} }}
-    @keyframes legB {{ 0%, 49% {{ transform: translateY(-2px); }} 50%, 100% {{ transform: translateY(0px); }} }}
-    @keyframes scarf {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-1.5px); }} }}
-    @keyframes tw {{ 0%, 100% {{ opacity: 0.25; }} 50% {{ opacity: 0.9; }} }}
-    @keyframes ptr {{ 0%, 100% {{ opacity: 0.7; }} 50% {{ opacity: 1; }} }}
-    .char-bob {{ animation: bob 0.42s ease-in-out infinite; }}
-    .leg-a {{ animation: legA 0.42s step-end infinite; }}
-    .leg-b {{ animation: legB 0.42s step-end infinite; }}
-    .scarf-wave {{ animation: scarf 0.6s ease-in-out infinite; }}
-    .star-tw {{ animation: tw 2.8s ease-in-out infinite; }}
-    .ptr-pulse {{ animation: ptr 1.6s ease-in-out infinite; }}
-  </style>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Portfolio and Links — Maple Grove">
+  <defs>
+    <clipPath id="groveClip">
+      <rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="10" />
+    </clipPath>
+    <linearGradient id="groveSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#130d16" />
+      <stop offset="65%" stop-color="#0b140d" />
+      <stop offset="100%" stop-color="#070f09" />
+    </linearGradient>
+  </defs>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
-  {mini_grid_icon(24, 22)}
-  <text x="46" y="34" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">Portfolio</text>
-  <text x="128" y="34" fill="{GREEN_LEVELS[4]}" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="600">portfolio-autumn-psi.vercel.app ↗</text>
-  <text x="46" y="59" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="11.5">interactive autumn pixel world · click to play</text>
 
-  <!-- Mini Pixel-Art Playable Stage -->
-  <rect x="462" y="12" width="438" height="64" rx="10" fill="{BG_INNER}" stroke="{BORDER_SUBTLE}" stroke-width="1.2" />
-  {stars_svg}
-  {"".join(ground_tiles)}
-  {cursor_target_svg}
-  {character_svg}
+  <!-- Left Info Column -->
+  {mini_grid_icon(24, 24)}
+  <text x="46" y="36" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">Portfolio &amp; Links</text>
+  <text x="24" y="64" fill="{GREEN_LEVELS[4]}" font-family="'JetBrains Mono',monospace" font-size="12.5" font-weight="600">portfolio-autumn-psi.vercel.app ↗</text>
+
+  <g transform="translate(24, 86)" font-family="'JetBrains Mono',monospace" font-size="11.2">
+    <g transform="translate(6, 4)" fill="#f2a541">{maple_leaf_path(0.7)}</g>
+    <text x="20" y="8" fill="{TEXT_SECONDARY}">Portfolio · LinkedIn</text>
+    <g transform="translate(6, 26)" fill="#d9622b">{maple_leaf_path(0.7)}</g>
+    <text x="20" y="30" fill="{TEXT_SECONDARY}">Codeforces · LeetCode</text>
+    <g transform="translate(6, 48)" fill="#39d353">{maple_leaf_path(0.7)}</g>
+    <text x="20" y="52" fill="{TEXT_SECONDARY}">NovaCPP Documentation</text>
+  </g>
+
+  <!-- Wide Autumn Maple Grove Box -->
+  <rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="10" fill="url(#groveSky)" stroke="{BORDER_SUBTLE}" stroke-width="1.2" />
+  <g clip-path="url(#groveClip)">
+    {trees_svg}
+    {"".join(ground)}
+    {fallen_svg}
+    {"".join(falling_leaves_svg)}
+  </g>
 </svg>
 """
 
@@ -911,7 +969,7 @@ def main():
     write_svg("header.svg", render_header_svg(stats))
     write_svg("tech-stack.svg", render_tech_stack_svg())
     write_svg("grid-contributions.svg", render_contributions_svg(contribs, streaks))
-    write_svg("portfolio-banner.svg", render_portfolio_banner_svg())
+    write_svg("maple-grove.svg", render_maple_grove_svg())
     for i, proj in enumerate(stats["projects"][:4]):
         write_svg(f"grid-card-{i}.svg", render_project_card_svg(proj))
     write_svg("grid-footer.svg", render_footer_svg())
