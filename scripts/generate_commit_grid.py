@@ -342,34 +342,36 @@ def render_header_svg(stats: dict) -> str:
             px_cols.append([glyph[row_idx][col_idx] == "1" for row_idx in range(7)])
         px_cols.append([False] * 7)  # 1-col letter spacing
 
-    # Pad to 66 columns for full contribution-strip look
-    total_cols = max(62, len(px_cols) + 2)
-    bx0, by0 = 304, 62
-    bcell, bgap = 7.2, 1.8
-    bstep = bcell + bgap
+    # Fit pixel-font name cleanly inside [bx0 .. w - 28] with zero overflow
+    total_cols = len(px_cols)
+    bx0, by0 = 300, 62
+    avail_w = (w - 28) - bx0
+    bstep = avail_w / max(total_cols, 1)
+    bcell = round(bstep * 0.78, 2)
     banner_cells = []
     for c in range(total_cols):
         for r in range(7):
-            lit = (c < len(px_cols)) and px_cols[c][r]
+            lit = px_cols[c][r]
             if lit:
                 # Subtle bright variation across rows + wave shimmer
                 fill = GREEN_LEVELS[4] if (r + c) % 3 != 0 else GREEN_LEVELS[3]
                 delay = (c * 0.045) + (r * 0.03)
                 banner_cells.append(
                     f'<rect x="{bx0 + c * bstep:.1f}" y="{by0 + r * bstep:.1f}" '
-                    f'width="{bcell}" height="{bcell}" rx="1.6" fill="{fill}" '
+                    f'width="{bcell}" height="{bcell}" rx="1.4" fill="{fill}" '
                     f'class="name-wave" style="animation-delay:{delay:.2f}s" />'
                 )
             else:
                 banner_cells.append(
                     f'<rect x="{bx0 + c * bstep:.1f}" y="{by0 + r * bstep:.1f}" '
-                    f'width="{bcell}" height="{bcell}" rx="1.6" fill="#111f15" />'
+                    f'width="{bcell}" height="{bcell}" rx="1.4" fill="#111f15" />'
                 )
 
-    # Legend under dot-matrix name
-    lx = bx0 + total_cols * bstep - 102
+    # Legend cleanly right-aligned inside card margin
+    right_edge = bx0 + total_cols * bstep
+    lx = right_edge - 92
     ly = by0 + 7 * bstep + 14
-    legend = [f'<text x="{lx - 26}" y="{ly + 7}" fill="{TEXT_MUTED}" font-family="monospace" font-size="10">Less</text>']
+    legend = [f'<text x="{lx - 28}" y="{ly + 7}" fill="{TEXT_MUTED}" font-family="monospace" font-size="10">Less</text>']
     for i, col in enumerate(GREEN_LEVELS):
         legend.append(f'<rect x="{lx + i * 11}" y="{ly}" width="8" height="8" rx="1.5" fill="{col}" />')
     legend.append(f'<text x="{lx + 58}" y="{ly + 7}" fill="{TEXT_MUTED}" font-family="monospace" font-size="10">More</text>')
@@ -385,16 +387,16 @@ def render_header_svg(stats: dict) -> str:
   </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   <g id="avatarMosaic">{"".join(mosaic)}</g>
-  <text x="304" y="45" fill="{TEXT_MUTED}" font-family="'JetBrains Mono','Fira Code',monospace" font-size="13">~/{esc(USERNAME.lower())} $ whoami</text>
-  <rect x="454" y="34" width="7.5" height="13" rx="1" fill="{GREEN_LEVELS[4]}" class="cursor" />
+  <text x="300" y="45" fill="{TEXT_MUTED}" font-family="'JetBrains Mono','Fira Code',monospace" font-size="13">~/{esc(USERNAME.lower())} $ whoami</text>
+  <rect x="450" y="34" width="7.5" height="13" rx="1" fill="{GREEN_LEVELS[4]}" class="cursor" />
   <g id="pixelName">{"".join(banner_cells)}</g>
   <g id="legend">{"".join(legend)}</g>
-  <text x="304" y="182" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700">Systems &amp; Full-Stack Developer</text>
-  <g transform="translate(304, 200)">
+  <text x="300" y="182" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700">C++ Framework &amp; ML Developer</text>
+  <g transform="translate(300, 200)">
     <path d="M7 0C3.7 0 1 2.7 1 6c0 4.5 6 10 6 10s6-5.5 6-10c0-3.3-2.7-6-6-6zm0 8.2c-1.2 0-2.2-1-2.2-2.2S5.8 3.8 7 3.8s2.2 1 2.2 2.2S8.2 8.2 7 8.2z" fill="none" stroke="{GREEN_LEVELS[3]}" stroke-width="1.4" />
     <text x="20" y="12" fill="{TEXT_SECONDARY}" font-family="'JetBrains Mono',monospace" font-size="14">{esc(stats['location'])}</text>
   </g>
-  <text x="304" y="244" fill="{GREEN_LEVELS[4]}" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="600">@{esc(USERNAME.lower())}  ·  GSoC 2027  ·  NovaCPP</text>
+  <text x="300" y="244" fill="{GREEN_LEVELS[4]}" font-family="'JetBrains Mono',monospace" font-size="13.5" font-weight="600">@{esc(USERNAME.lower())}  ·  C++17 · Frameworks · ML · GSoC 2027</text>
 </svg>
 """
 
