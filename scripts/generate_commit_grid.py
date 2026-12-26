@@ -723,25 +723,90 @@ def render_contributions_svg(contribs: list, streaks: dict) -> str:
 """
 
 
-def render_projects_header_svg() -> str:
-    w, h = 920, 62
-    trail = []
-    levels = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 3, 2, 1, 0]
-    for i, lvl in enumerate(levels):
-        trail.append(
-            f'<rect x="{640 + i * 13}" y="25" width="9.5" height="9.5" rx="2" fill="{GREEN_LEVELS[lvl]}" '
-            f'class="scan" style="animation-delay:{i * 0.12:.2f}s" />'
-        )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Projects">
+def render_portfolio_banner_svg() -> str:
+    w, h = 920, 86
+    # Pixel ground tiles inside the mini stage (x: 470..892)
+    ground_tiles = []
+    for i in range(42):
+        gx = 472 + i * 10
+        col = GREEN_LEVELS[2] if i % 3 == 0 else (GREEN_LEVELS[1] if i % 2 == 0 else "#122618")
+        ground_tiles.append(f'<rect x="{gx}" y="66" width="8" height="6" rx="1.2" fill="{col}" />')
+
+    # Subtle twinkling pixel stars in stage sky
+    stage_stars = [
+        (505, 22, 0.0), (575, 18, 0.7), (645, 25, 1.4),
+        (720, 19, 0.4), (795, 24, 1.1), (860, 20, 1.8),
+    ]
+    stars_svg = "".join(
+        f'<rect x="{sx}" y="{sy}" width="3" height="3" rx="0.6" fill="{GREEN_LEVELS[3]}" '
+        f'class="star-tw" style="animation-delay:{d:.1f}s" />'
+        for sx, sy, d in stage_stars
+    )
+
+    # Tiny 8-bit pixel character sprite (drawn around local origin 0,0, ~24x30px)
+    # Walks smoothly across the mini stage chasing a glowing pixel pointer
+    character_svg = f"""
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+        values="495,34; 830,34; 495,34" keyTimes="0; 0.5; 1"
+        dur="11s" repeatCount="indefinite" />
+      <g class="char-bob">
+        <!-- Hair / Hood -->
+        <rect x="4" y="0" width="12" height="4" rx="1" fill="#1b2e21" />
+        <rect x="2" y="4" width="16" height="4" rx="1" fill="#233d2b" />
+        <!-- Face -->
+        <rect x="4" y="8" width="12" height="7" rx="1" fill="#f6e7c8" />
+        <!-- Eyes -->
+        <rect x="7" y="10" width="2" height="2.5" fill="#0b140d" />
+        <rect x="12" y="10" width="2" height="2.5" fill="#0b140d" />
+        <!-- Scarf (autumn amber accent) -->
+        <rect x="3" y="15" width="14" height="3" rx="0.8" fill="#f2a541" />
+        <rect x="0" y="16" width="4" height="3" rx="0.8" fill="#d9622b" class="scarf-wave" />
+        <!-- Tunic / Body -->
+        <rect x="4" y="18" width="12" height="8" rx="1" fill="{GREEN_LEVELS[3]}" />
+        <rect x="7" y="19" width="6" height="6" rx="0.8" fill="{GREEN_LEVELS[4]}" />
+        <!-- Animated walking legs -->
+        <rect x="5" y="26" width="4" height="5" rx="0.8" fill="#18301e" class="leg-a" />
+        <rect x="11" y="26" width="4" height="5" rx="0.8" fill="#18301e" class="leg-b" />
+      </g>
+    </g>"""
+
+    # Glowing pixel cursor target that leads the character
+    cursor_target_svg = f"""
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+        values="545,42; 865,42; 545,42" keyTimes="0; 0.5; 1"
+        dur="11s" repeatCount="indefinite" />
+      <polygon points="0,0 0,13 3.5,9.8 6.5,14.5 8.5,13.3 5.5,8.6 10,8.6" fill="{GREEN_LEVELS[4]}" stroke="#070f09" stroke-width="0.9" class="ptr-pulse" />
+    </g>"""
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Portfolio — portfolio-autumn-psi.vercel.app">
   <style>
-    @keyframes scanWave {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
-    .scan {{ animation: scanWave 2.4s ease-in-out infinite; }}
+    @keyframes bob {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-2.5px); }} }}
+    @keyframes legA {{ 0%, 49% {{ transform: translateY(0px); }} 50%, 100% {{ transform: translateY(-2px); }} }}
+    @keyframes legB {{ 0%, 49% {{ transform: translateY(-2px); }} 50%, 100% {{ transform: translateY(0px); }} }}
+    @keyframes scarf {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-1.5px); }} }}
+    @keyframes tw {{ 0%, 100% {{ opacity: 0.25; }} 50% {{ opacity: 0.9; }} }}
+    @keyframes ptr {{ 0%, 100% {{ opacity: 0.7; }} 50% {{ opacity: 1; }} }}
+    .char-bob {{ animation: bob 0.42s ease-in-out infinite; }}
+    .leg-a {{ animation: legA 0.42s step-end infinite; }}
+    .leg-b {{ animation: legB 0.42s step-end infinite; }}
+    .scarf-wave {{ animation: scarf 0.6s ease-in-out infinite; }}
+    .star-tw {{ animation: tw 2.8s ease-in-out infinite; }}
+    .ptr-pulse {{ animation: ptr 1.6s ease-in-out infinite; }}
   </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
-  {mini_grid_icon(24, 24)}
-  <text x="46" y="36" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">Projects</text>
-  <text x="128" y="36" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12.5">click a card to open it</text>
-  {"".join(trail)}
+  {mini_grid_icon(24, 22)}
+  <text x="46" y="34" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">Portfolio</text>
+  <text x="128" y="34" fill="{GREEN_LEVELS[4]}" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="600">portfolio-autumn-psi.vercel.app ↗</text>
+  <text x="46" y="59" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="11.5">interactive autumn pixel world · click to play</text>
+
+  <!-- Mini Pixel-Art Playable Stage -->
+  <rect x="462" y="12" width="438" height="64" rx="10" fill="{BG_INNER}" stroke="{BORDER_SUBTLE}" stroke-width="1.2" />
+  {stars_svg}
+  {"".join(ground_tiles)}
+  {cursor_target_svg}
+  {character_svg}
 </svg>
 """
 
@@ -846,7 +911,7 @@ def main():
     write_svg("header.svg", render_header_svg(stats))
     write_svg("tech-stack.svg", render_tech_stack_svg())
     write_svg("grid-contributions.svg", render_contributions_svg(contribs, streaks))
-    write_svg("grid-projects.svg", render_projects_header_svg())
+    write_svg("portfolio-banner.svg", render_portfolio_banner_svg())
     for i, proj in enumerate(stats["projects"][:4]):
         write_svg(f"grid-card-{i}.svg", render_project_card_svg(proj))
     write_svg("grid-footer.svg", render_footer_svg())

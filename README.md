@@ -13,7 +13,9 @@
 </p>
 
 <p align="center">
-  <img src="./assets/grid-projects.svg" width="100%" alt="Projects — click a card to open it" />
+  <a href="https://portfolio-autumn-psi.vercel.app/">
+    <img src="./assets/portfolio-banner.svg" width="100%" alt="Portfolio — portfolio-autumn-psi.vercel.app" />
+  </a>
 </p>
 
 <p align="center">
