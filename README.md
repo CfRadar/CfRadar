@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://portfolio-autumn-psi.vercel.app/">
-    <img src="./assets/pixel-header.svg" width="100%" alt="Anurag Yadav, @cfradar" />
+    <img src="./assets/header-thin.svg" width="100%" alt="Anurag Yadav, @cfradar" />
   </a>
 </p>
 

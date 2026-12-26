@@ -324,7 +324,7 @@ def render_header_svg(stats: dict) -> str:
     mosaic_size = num_cols * step - gap
     mosaic = []
     for c in range(num_cols):
-        delay = c * 0.075
+        delay = c * 0.055
         col_rects = []
         for r in range(num_rows):
             lvl = int(AVATAR_GRID[r][c])
@@ -384,12 +384,12 @@ def render_header_svg(stats: dict) -> str:
   <style>
     @keyframes nameWave {{ 0%, 100% {{ opacity: 0.72; }} 50% {{ opacity: 1; }} }}
     @keyframes colRefresh {{
-      0%, 24%, 100% {{ opacity: 1; filter: brightness(1); }}
-      6% {{ opacity: 0.14; filter: brightness(0.7); }}
-      13% {{ opacity: 1; filter: brightness(1.38); }}
+      0%, 5.5%, 100% {{ opacity: 1; filter: brightness(1); }}
+      1.6% {{ opacity: 0.18; filter: brightness(0.75); }}
+      3.2% {{ opacity: 1; filter: brightness(1.38); }}
     }}
     .name-wave {{ animation: nameWave 2.8s ease-in-out infinite; }}
-    .col-refresh {{ animation: colRefresh 5.2s ease-in-out infinite; }}
+    .col-refresh {{ animation: colRefresh 11s ease-in-out infinite; }}
   </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   <g id="avatarMosaic">{"".join(mosaic)}</g>
@@ -1072,7 +1072,7 @@ def main():
 
     nova_stars = next((p["stars"] for p in stats["projects"] if p["name"] == "NovaCPP"), 11)
 
-    write_svg("pixel-header.svg", render_header_svg(stats))
+    write_svg("header-thin.svg", render_header_svg(stats))
     write_svg("warm-stack.svg", render_tech_stack_svg())
     write_svg("warm-contributions.svg", render_contributions_svg(contribs, streaks))
     write_svg("warm-maple.svg", render_maple_grove_svg())
