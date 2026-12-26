@@ -959,24 +959,121 @@ def write_svg(filename: str, content: str):
         f.write(content)
 
 
+# High-detail 28x28 8-level green grid mosaic of the NovaCPP logo (from nova-documentation.vercel.app/NovaCPP.png)
+NOVACPP_LOGO_GRID = [
+    "0000000000000000000000000000",
+    "0000000000000000000000000000",
+    "0000000000000000000000000000",
+    "0000000000000000000000000000",
+    "0000000000000000000000000000",
+    "0000000000000000000000000000",
+    "0000000004400000000000000000",
+    "0000000017740000000100000000",
+    "0000000017774000003710000000",
+    "0000000017777400017710000000",
+    "0000025017777740037710520000",
+    "0000271017767774027710171000",
+    "0002710017731777227710017100",
+    "0027100017740167427711112610",
+    "0046000017740016527712231540",
+    "0005500017731501327710005500",
+    "0000560017732750027710055000",
+    "0000055017731775027710550000",
+    "0000001017740477537710100000",
+    "0000000017730047777710000000",
+    "0000000017400003777710000000",
+    "0000000001000000277710000000",
+    "0000000000000000015300000000",
+    "0000000000000000000000000000",
+    "0000000000000000000000000000",
+    "0000000000000000000000000000",
+    "0000000000000000000000000000",
+    "0000000000000000000000000000",
+]
+
+
+def render_novacpp_spotlight_svg(stars: int) -> str:
+    w, h = 920, 224
+    # 28x28 NovaCPP logo grid on the right (x=698..892, y=15..209)
+    cell = 5.6
+    gap = 1.3
+    step = cell + gap
+    lx0, ly0 = 696, 15
+    logo_cells = []
+    for r, row in enumerate(NOVACPP_LOGO_GRID):
+        for c, ch in enumerate(row):
+            lvl = int(ch)
+            anim = ""
+            if lvl >= 6:
+                delay = ((r * 2 + c * 3) % 14) * 0.2
+                anim = f' class="logo-glow" style="animation-delay:{delay:.2f}s"'
+            logo_cells.append(
+                f'<rect x="{lx0 + c * step:.1f}" y="{ly0 + r * step:.1f}" '
+                f'width="{cell}" height="{cell}" rx="1.2" fill="{AVATAR_GREEN_8[lvl]}"{anim} />'
+            )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="NovaCPP — {stars} GitHub Stars, 5,500+ npm downloads">
+  <style>
+    @keyframes logoGlow {{ 0%, 100% {{ opacity: 0.78; }} 50% {{ opacity: 1; }} }}
+    .logo-glow {{ animation: logoGlow 2.8s ease-in-out infinite; }}
+  </style>
+  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
+
+  <!-- Top Eyebrow -->
+  {mini_grid_icon(26, 24)}
+  <text x="48" y="36" fill="{GREEN_LEVELS[4]}" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" letter-spacing="1.2">FLAGSHIP PROJECT</text>
+  <text x="196" y="36" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12">github.com/cfradar/NovaCPP</text>
+
+  <!-- Title & C++17 Pill -->
+  <text x="26" y="82" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="32" font-weight="800">NovaCPP</text>
+  <rect x="178" y="58" width="66" height="24" rx="6" fill="{BG_INNER}" stroke="{GREEN_LEVELS[3]}" stroke-width="1.2" />
+  <text x="211" y="74" text-anchor="middle" fill="{GREEN_LEVELS[4]}" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700">C++17</text>
+
+  <!-- Description -->
+  <text x="26" y="114" fill="{TEXT_SECONDARY}" font-family="'JetBrains Mono',monospace" font-size="12.8">Reactive C++17 full-stack web &amp; agentic AI framework with declarative</text>
+  <text x="26" y="135" fill="{TEXT_SECONDARY}" font-family="'JetBrains Mono',monospace" font-size="12.8">components, automatic session isolation, SSE HMR &amp; single-binary builds.</text>
+
+  <!-- Live Stats Pills -->
+  <g transform="translate(26, 158)">
+    <!-- GitHub Stars -->
+    <rect x="0" y="0" width="142" height="38" rx="8" fill="{BG_INNER}" stroke="{BORDER}" stroke-width="1.2" />
+    <text x="16" y="23.5" fill="{GREEN_LEVELS[4]}" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700">★ {stars}</text>
+    <text x="72" y="23.5" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12">Stars</text>
+
+    <!-- npm Downloads -->
+    <rect x="154" y="0" width="212" height="38" rx="8" fill="{BG_INNER}" stroke="#4a2f1f" stroke-width="1.2" />
+    <text x="170" y="23.5" fill="#f2a541" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700">5,500+</text>
+    <text x="234" y="23.5" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12">npm downloads</text>
+
+    <!-- Docs Pill -->
+    <rect x="378" y="0" width="246" height="38" rx="8" fill="{BG_INNER}" stroke="{BORDER}" stroke-width="1.2" />
+    <text x="501" y="23.5" text-anchor="middle" fill="{GREEN_LEVELS[3]}" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="600">nova-documentation.vercel.app ↗</text>
+  </g>
+
+  <!-- Right: NovaCPP Logo in Commit-Grid Mosaic -->
+  <g id="novacppLogoGrid">{"".join(logo_cells)}</g>
+</svg>
+"""
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     stats = fetch_github_stats(USERNAME)
     contribs = fetch_contributions(USERNAME)
     streaks = compute_streaks(contribs)
 
+    nova_stars = next((p["stars"] for p in stats["projects"] if p["name"] == "NovaCPP"), 11)
+
     write_svg("header.svg", render_header_svg(stats))
     write_svg("stack.svg", render_tech_stack_svg())
     write_svg("grid-contributions.svg", render_contributions_svg(contribs, streaks))
     write_svg("maple-grove.svg", render_maple_grove_svg())
-    for i, proj in enumerate(stats["projects"][:4]):
-        write_svg(f"grid-card-{i}.svg", render_project_card_svg(proj))
-    write_svg("grid-footer.svg", render_footer_svg())
+    write_svg("novacpp-card.svg", render_novacpp_spotlight_svg(nova_stars))
 
     print(
         f"Generated Commit-Grid SVGs in {OUT_DIR}/ — "
         f"contribs={streaks['total']}, streak={streaks['current']}/{streaks['longest']}, "
-        f"langs={stats['languages']}"
+        f"nova_stars={nova_stars}"
     )
 
 
