@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/grid-about.svg" width="100%" alt="About Anurag Yadav — git log --graph" />
+  <img src="./assets/tech-stack.svg" width="100%" alt="Tech Stack — C++, Frameworks, ML & Tooling" />
 </p>
 
 <p align="center">

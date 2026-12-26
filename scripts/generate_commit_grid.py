@@ -396,58 +396,90 @@ def render_header_svg(stats: dict) -> str:
 """
 
 
-def render_about_svg(stats: dict, streaks: dict) -> str:
-    w, h = 920, 212
-    top_langs = ", ".join(k for k, _ in stats["languages"][:4])
-    total_c = streaks["total"] if streaks["total"] > 0 else 747
-    longest = streaks["longest"] if streaks["longest"] > 0 else 9
-    year = datetime.now(timezone.utc).year
+def tech_icon_svg(name: str, x: float, y: float) -> str:
+    """Crisp 18x18 pure-vector SVG icons (self-contained, GitHub-safe)."""
+    icons = {
+        "C++17": f'<polygon points="9,1 16,5 16,13 9,17 2,13 2,5" fill="none" stroke="#f34b7d" stroke-width="1.6" /><text x="9" y="12.2" text-anchor="middle" fill="#f34b7d" font-family="monospace" font-size="7.5" font-weight="700">C++</text>',
+        "C": f'<polygon points="9,1 16,5 16,13 9,17 2,13 2,5" fill="none" stroke="#a8b9cc" stroke-width="1.6" /><text x="9" y="12.5" text-anchor="middle" fill="#a8b9cc" font-family="monospace" font-size="9.5" font-weight="700">C</text>',
+        "CMake": '<polygon points="9,1.5 16.5,15.5 1.5,15.5" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linejoin="round" /><line x1="9" y1="1.5" x2="9" y2="11" stroke="#064f8c" stroke-width="1.4" /><line x1="9" y1="11" x2="16.5" y2="15.5" stroke="#e34f26" stroke-width="1.4" />',
+        "Linux": '<rect x="2" y="2.5" width="14" height="13" rx="2.5" fill="none" stroke="#39d353" stroke-width="1.4" /><path d="M5.5 7 L8.5 9.5 L5.5 12" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><line x1="10" y1="12" x2="13.2" y2="12" stroke="#f0f6fc" stroke-width="1.4" stroke-linecap="round" />',
+        "Python": '<rect x="3" y="2.5" width="8" height="6" rx="2" fill="#3776ab" /><rect x="7" y="9.5" width="8" height="6" rx="2" fill="#ffd43b" /><circle cx="5.5" cy="5" r="0.9" fill="#070f09" /><circle cx="12.5" cy="13" r="0.9" fill="#070f09" />',
+        "TypeScript": '<rect x="2" y="2" width="14" height="14" rx="2.5" fill="#3178c6" /><text x="9" y="12.5" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8.2" font-weight="700">TS</text>',
+        "PyTorch": '<path d="M12.5 4.2 A5.8 5.8 0 1 1 6.2 4.8 L9 2" fill="none" stroke="#ee4c2c" stroke-width="1.8" stroke-linecap="round" /><circle cx="12.2" cy="4.2" r="1.4" fill="#ee4c2c" />',
+        "FastAPI": '<circle cx="9" cy="9" r="7.2" fill="none" stroke="#009688" stroke-width="1.6" /><polygon points="9.8,4 5.5,9.8 8.8,9.8 8.2,14 12.5,8.2 9.2,8.2" fill="#009688" />',
+        "React": '<circle cx="9" cy="9" r="1.7" fill="#61dafb" /><ellipse cx="9" cy="9" rx="7.2" ry="2.8" fill="none" stroke="#61dafb" stroke-width="1.1" /><ellipse cx="9" cy="9" rx="7.2" ry="2.8" fill="none" stroke="#61dafb" stroke-width="1.1" transform="rotate(60 9 9)" /><ellipse cx="9" cy="9" rx="7.2" ry="2.8" fill="none" stroke="#61dafb" stroke-width="1.1" transform="rotate(120 9 9)" />',
+        "Node.js": '<polygon points="9,1.5 15.8,5.2 15.8,12.8 9,16.5 2.2,12.8 2.2,5.2" fill="none" stroke="#5fa04e" stroke-width="1.6" /><text x="9" y="12" text-anchor="middle" fill="#5fa04e" font-family="monospace" font-size="7.5" font-weight="700">JS</text>',
+        "Express": '<rect x="2" y="3" width="14" height="12" rx="2.5" fill="none" stroke="#b8c7bc" stroke-width="1.3" /><text x="9" y="11.8" text-anchor="middle" fill="#f0f6fc" font-family="monospace" font-size="8" font-weight="700">ex</text>',
+        "Flutter": '<polygon points="10.2,1.5 3.5,8.2 5.8,10.5 14.8,1.5" fill="#54c5f8" /><polygon points="10.2,8.8 6.8,12.2 10.2,15.8 14.8,15.8 11.4,12.2 14.8,8.8" fill="#01579b" />',
+        "MongoDB": '<path d="M9 1.8 C12.5 5.5 13 10.5 9 15.8 C5 10.5 5.5 5.5 9 1.8 Z" fill="#47a248" /><line x1="9" y1="6" x2="9" y2="16.5" stroke="#070f09" stroke-width="1.1" />',
+        "Redis": '<polygon points="9,2.5 16,6 9,9.5 2,6" fill="#dc382d" /><polyline points="2,9.2 9,12.7 16,9.2" fill="none" stroke="#dc382d" stroke-width="1.4" /><polyline points="2,12.2 9,15.7 16,12.2" fill="none" stroke="#ff6b6b" stroke-width="1.3" />',
+        "SQLite": '<ellipse cx="9" cy="4.8" rx="6" ry="2.2" fill="none" stroke="#4ea8de" stroke-width="1.4" /><path d="M3 4.8 V13.2 A6 2.2 0 0 0 15 13.2 V4.8" fill="none" stroke="#4ea8de" stroke-width="1.4" /><path d="M3 9 A6 2.2 0 0 0 15 9" fill="none" stroke="#4ea8de" stroke-width="1.1" />',
+        "Docker": '<rect x="4" y="6" width="3" height="2.6" rx="0.4" fill="#2496ed" /><rect x="7.6" y="6" width="3" height="2.6" rx="0.4" fill="#2496ed" /><rect x="11.2" y="6" width="3" height="2.6" rx="0.4" fill="#2496ed" /><rect x="7.6" y="2.8" width="3" height="2.6" rx="0.4" fill="#2496ed" /><path d="M2 10.2 H15.5 C15.2 13.6 12.6 15.5 8.5 15.5 C4.6 15.5 2.4 13.6 2 10.2 Z" fill="#2496ed" />',
+        "Git": '<circle cx="5.2" cy="4.8" r="2" fill="none" stroke="#f05032" stroke-width="1.5" /><circle cx="5.2" cy="13.5" r="2" fill="none" stroke="#f05032" stroke-width="1.5" /><circle cx="13" cy="8.5" r="2" fill="none" stroke="#f05032" stroke-width="1.5" /><line x1="5.2" y1="6.8" x2="5.2" y2="11.5" stroke="#f05032" stroke-width="1.5" /><path d="M5.2 11.5 C5.2 8.8 8.5 8.5 11 8.5" fill="none" stroke="#f05032" stroke-width="1.5" />',
+        "Vercel": '<polygon points="9,2.8 16,14.8 2,14.8" fill="#f0f6fc" />',
+    }
+    inner = icons.get(name, f'<circle cx="9" cy="9" r="5" fill="{GREEN_LEVELS[3]}" />')
+    return f'<g transform="translate({x:.1f}, {y:.1f})">{inner}</g>'
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="About {esc(stats['name'])}">
+
+def render_tech_stack_svg() -> str:
+    w, h = 920, 238
+    rows = [
+        ("SYSTEMS", ["C++17", "C", "CMake", "Linux", "Python", "TypeScript"]),
+        ("ML & WEB", ["PyTorch", "FastAPI", "React", "Node.js", "Express", "Flutter"]),
+        ("DATA & OPS", ["MongoDB", "Redis", "SQLite", "Docker", "Git", "Vercel"]),
+    ]
+
+    tiles = []
+    start_x = 128
+    pill_w = 120
+    pill_h = 42
+    gap_x = 10
+    row_ys = [64, 120, 176]
+
+    for r_idx, (cat, items) in enumerate(rows):
+        ry = row_ys[r_idx]
+        # Category label on left with subtle animated green square
+        tiles.append(
+            f'<rect x="24" y="{ry + 16}" width="7" height="7" rx="1.5" fill="{GREEN_LEVELS[4 - r_idx]}" '
+            f'class="cat-dot" style="animation-delay:{r_idx * 0.55:.2f}s" />'
+            f'<text x="38" y="{ry + 24}" fill="{TEXT_MUTED}" font-family="\'JetBrains Mono\',monospace" '
+            f'font-size="11" font-weight="600" letter-spacing="0.8">{esc(cat)}</text>'
+        )
+        for c_idx, name in enumerate(items):
+            px = start_x + c_idx * (pill_w + gap_x)
+            delay = (r_idx * 0.35) + (c_idx * 0.14)
+            tiles.append(
+                f'<g class="tech-tile" style="animation-delay:{delay:.2f}s">'
+                f'<rect x="{px}" y="{ry}" width="{pill_w}" height="{pill_h}" rx="8" '
+                f'fill="{BG_INNER}" stroke="{BORDER_SUBTLE}" stroke-width="1.2" />'
+                f'{tech_icon_svg(name, px + 11, ry + 12)}'
+                f'<text x="{px + 37}" y="{ry + 25.5}" fill="{TEXT_PRIMARY}" '
+                f'font-family="\'JetBrains Mono\',monospace" font-size="11.8" font-weight="600">{esc(name)}</text>'
+                f'</g>'
+            )
+
+    # Subtle scanning green squares top-right
+    scan = []
+    for i, lvl in enumerate([1, 2, 3, 4, 3, 2, 1]):
+        scan.append(
+            f'<rect x="{798 + i * 13}" y="24" width="8.5" height="8.5" rx="2" fill="{GREEN_LEVELS[lvl]}" '
+            f'class="cat-dot" style="animation-delay:{i * 0.15:.2f}s" />'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Tech Stack">
   <style>
-    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-    @keyframes nodeGlow {{ 0%, 100% {{ opacity: 0.55; }} 50% {{ opacity: 1; }} }}
-    .cursor {{ animation: blink 1.1s step-end infinite; }}
-    .n1 {{ animation: nodeGlow 2.4s ease-in-out infinite; }}
-    .n2 {{ animation: nodeGlow 2.4s ease-in-out 0.8s infinite; }}
-    .n3 {{ animation: nodeGlow 2.4s ease-in-out 1.6s infinite; }}
+    @keyframes tileBreath {{ 0%, 100% {{ opacity: 0.86; }} 50% {{ opacity: 1; }} }}
+    @keyframes dotPulse {{ 0%, 100% {{ opacity: 0.45; }} 50% {{ opacity: 1; }} }}
+    .tech-tile {{ animation: tileBreath 3.6s ease-in-out infinite; }}
+    .cat-dot {{ animation: dotPulse 2.4s ease-in-out infinite; }}
   </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   {mini_grid_icon(24, 22)}
-  <text x="46" y="34" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">About</text>
-  <text x="106" y="34" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="13">git log --graph</text>
-
-  <rect x="24" y="54" width="{w - 48}" height="136" rx="10" fill="{BG_INNER}" stroke="{BORDER_SUBTLE}" stroke-width="1.2" />
-  <text x="44" y="80" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12.5">$ git log --graph --oneline --decorate</text>
-  <rect x="336" y="69" width="7" height="12.5" rx="1" fill="{GREEN_LEVELS[4]}" class="cursor" />
-
-  <!-- Vertical Git Graph Rail -->
-  <line x1="51" y1="104" x2="51" y2="168" stroke="{GREEN_LEVELS[2]}" stroke-width="2.2" />
-
-  <!-- Commit 1 -->
-  <rect x="45" y="98" width="12" height="12" rx="2.5" fill="{GREEN_LEVELS[4]}" class="n1" />
-  <text x="72" y="109" font-family="'JetBrains Mono',monospace" font-size="13.5">
-    <tspan fill="{GREEN_LEVELS[3]}">83113fe</tspan>
-    <tspan fill="{GREEN_LEVELS[4]}">  (HEAD -&gt; main)</tspan>
-    <tspan fill="{TEXT_PRIMARY}">  Writing {esc(top_langs)}</tspan>
-  </text>
-  <text x="{w - 44}" y="109" text-anchor="end" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12">{year}</text>
-
-  <!-- Commit 2 -->
-  <rect x="45" y="129" width="12" height="12" rx="2.5" fill="{GREEN_LEVELS[3]}" class="n2" />
-  <text x="72" y="140" font-family="'JetBrains Mono',monospace" font-size="13.5">
-    <tspan fill="{GREEN_LEVELS[3]}">b32658f</tspan>
-    <tspan fill="{TEXT_PRIMARY}">  {total_c} contributions in the last year · Open-Source Maintainer</tspan>
-  </text>
-  <text x="{w - 44}" y="140" text-anchor="end" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12">last 12 months</text>
-
-  <!-- Commit 3 -->
-  <rect x="45" y="160" width="12" height="12" rx="2.5" fill="{GREEN_LEVELS[2]}" class="n3" />
-  <text x="72" y="171" font-family="'JetBrains Mono',monospace" font-size="13.5">
-    <tspan fill="{GREEN_LEVELS[3]}">8f23b5b</tspan>
-    <tspan fill="{TEXT_PRIMARY}">  Longest streak: {longest} days · Building NovaCPP &amp; targeting GSoC 2027</tspan>
-  </text>
-  <text x="{w - 44}" y="171" text-anchor="end" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12">{year}</text>
+  <text x="46" y="34" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="700">Tech Stack</text>
+  <text x="144" y="34" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12.5">c++ · frameworks · ml · tooling</text>
+  {"".join(scan)}
+  {"".join(tiles)}
 </svg>
 """
 
@@ -812,7 +844,7 @@ def main():
     streaks = compute_streaks(contribs)
 
     write_svg("header.svg", render_header_svg(stats))
-    write_svg("grid-about.svg", render_about_svg(stats, streaks))
+    write_svg("tech-stack.svg", render_tech_stack_svg())
     write_svg("grid-stats.svg", render_stats_svg(stats, streaks))
     write_svg("grid-langs.svg", render_langs_svg(stats))
     write_svg("grid-contributions.svg", render_contributions_svg(contribs, streaks))
