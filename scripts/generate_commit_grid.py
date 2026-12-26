@@ -15,26 +15,26 @@ USERNAME = os.environ.get("GITHUB_USERNAME", "CfRadar")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT_DIR = os.environ.get("OUT_DIR", "assets")
 
-# Dark forest-green GitHub Commit-Grid palette
-BG_CARD = "#0b140d"
-BG_INNER = "#070f09"
-BORDER = "#18301e"
-BORDER_SUBTLE = "#142719"
-TEXT_PRIMARY = "#f0f6fc"
-TEXT_SECONDARY = "#b8c7bc"
-TEXT_MUTED = "#768b7c"
-GREEN_LEVELS = ["#132318", "#0e4429", "#006d32", "#26a641", "#39d353"]
+# Warm Coral-Rose / Espresso-Dark Commit-Grid palette (matched to @CfRadar's avatar)
+BG_CARD = "#140b0e"
+BG_INNER = "#0d0709"
+BORDER = "#331720"
+BORDER_SUBTLE = "#261118"
+TEXT_PRIMARY = "#fff1f3"
+TEXT_SECONDARY = "#e4bec5"
+TEXT_MUTED = "#a37882"
+GREEN_LEVELS = ["#221016", "#541828", "#91263e", "#e04c63", "#ff7d8e"]
 AVATAR_GREEN_8 = [
-    "#0c170f",
-    "#0e2817",
-    "#0e3f25",
-    "#06592b",
-    "#006d32",
-    "#198d3c",
-    "#26a641",
-    "#39d353",
+    "#1a0c11",
+    "#38121d",
+    "#5c192b",
+    "#85233a",
+    "#b0314b",
+    "#d94660",
+    "#f56278",
+    "#ff91a2",
 ]
-LANG_SHADES = ["#39d353", "#26a641", "#166b34", "#1b4b2e", "#9aa5ad"]
+LANG_SHADES = ["#ff7d8e", "#e04c63", "#91263e", "#541828", "#a37882"]
 
 LANG_DOT_COLORS = {
     "C": "#555555",
@@ -364,7 +364,7 @@ def render_header_svg(stats: dict) -> str:
             else:
                 banner_cells.append(
                     f'<rect x="{bx0 + c * bstep:.1f}" y="{by0 + r * bstep:.1f}" '
-                    f'width="{bcell}" height="{bcell}" rx="1.4" fill="#111f15" />'
+                    f'width="{bcell}" height="{bcell}" rx="1.4" fill="#211016" />'
                 )
 
     # Legend cleanly right-aligned inside card margin
@@ -401,8 +401,8 @@ def tech_icon_svg(name: str, x: float, y: float) -> str:
     icons = {
         "C++17": f'<polygon points="9,1 16,5 16,13 9,17 2,13 2,5" fill="none" stroke="#f34b7d" stroke-width="1.6" /><text x="9" y="12.2" text-anchor="middle" fill="#f34b7d" font-family="monospace" font-size="7.5" font-weight="700">C++</text>',
         "C": f'<polygon points="9,1 16,5 16,13 9,17 2,13 2,5" fill="none" stroke="#a8b9cc" stroke-width="1.6" /><text x="9" y="12.5" text-anchor="middle" fill="#a8b9cc" font-family="monospace" font-size="9.5" font-weight="700">C</text>',
-        "CMake": '<polygon points="9,1.5 16.5,15.5 1.5,15.5" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linejoin="round" /><line x1="9" y1="1.5" x2="9" y2="11" stroke="#064f8c" stroke-width="1.4" /><line x1="9" y1="11" x2="16.5" y2="15.5" stroke="#e34f26" stroke-width="1.4" />',
-        "Linux": '<rect x="2" y="2.5" width="14" height="13" rx="2.5" fill="none" stroke="#39d353" stroke-width="1.4" /><path d="M5.5 7 L8.5 9.5 L5.5 12" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><line x1="10" y1="12" x2="13.2" y2="12" stroke="#f0f6fc" stroke-width="1.4" stroke-linecap="round" />',
+        "CMake": '<polygon points="9,1.5 16.5,15.5 1.5,15.5" fill="none" stroke="#ff7d8e" stroke-width="1.5" stroke-linejoin="round" /><line x1="9" y1="1.5" x2="9" y2="11" stroke="#e04c63" stroke-width="1.4" /><line x1="9" y1="11" x2="16.5" y2="15.5" stroke="#ff6b35" stroke-width="1.4" />',
+        "Linux": '<rect x="2" y="2.5" width="14" height="13" rx="2.5" fill="none" stroke="#ff7d8e" stroke-width="1.4" /><path d="M5.5 7 L8.5 9.5 L5.5 12" fill="none" stroke="#ff7d8e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><line x1="10" y1="12" x2="13.2" y2="12" stroke="#fff1f3" stroke-width="1.4" stroke-linecap="round" />',
         "Python": '<rect x="3" y="2.5" width="8" height="6" rx="2" fill="#3776ab" /><rect x="7" y="9.5" width="8" height="6" rx="2" fill="#ffd43b" /><circle cx="5.5" cy="5" r="0.9" fill="#070f09" /><circle cx="12.5" cy="13" r="0.9" fill="#070f09" />',
         "TypeScript": '<rect x="2" y="2" width="14" height="14" rx="2.5" fill="#3178c6" /><text x="9" y="12.5" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8.2" font-weight="700">TS</text>',
         "PyTorch": '<path d="M12.5 4.2 A5.8 5.8 0 1 1 6.2 4.8 L9 2" fill="none" stroke="#ee4c2c" stroke-width="1.8" stroke-linecap="round" /><circle cx="12.2" cy="4.2" r="1.4" fill="#ee4c2c" />',
@@ -738,57 +738,57 @@ def render_maple_grove_svg() -> str:
     # Wide right-side maple grove stage: x=336..900 (564px wide!), y=12..166 (154px tall)
     sx, sy, sw, sh = 336, 12, 564, 154
 
-    # Ground strip made of autumn/forest pixel tiles
+    # Ground strip made of warm rose-espresso pixel tiles
     ground = []
     for i in range(54):
         gx = sx + 12 + i * 10
-        col = "#4a2f1f" if i % 4 == 0 else (GREEN_LEVELS[1] if i % 2 == 0 else "#1a2e1e")
+        col = "#4a222b" if i % 4 == 0 else ("#33151d" if i % 2 == 0 else "#221016")
         ground.append(f'<rect x="{gx}" y="152" width="8" height="6" rx="1.2" fill="{col}" />')
 
     # Fallen decorative leaves resting on the ground
     fallen = [
-        (372, 150, "#d9622b"), (428, 151, "#f2a541"), (492, 150, "#a8321f"),
-        (560, 151, "#e0b83a"), (638, 150, "#d9622b"), (714, 151, "#f2a541"),
-        (792, 150, "#a8321f"), (854, 151, "#e0b83a"),
+        (372, 150, "#ff6b35"), (428, 151, "#ff7d8e"), (492, 150, "#e04c63"),
+        (560, 151, "#ff99a8"), (638, 150, "#ff6b35"), (714, 151, "#ff7d8e"),
+        (792, 150, "#e04c63"), (854, 151, "#ff99a8"),
     ]
     fallen_svg = "".join(
-        f'<rect x="{fx}" y="{fy}" width="5" height="3" rx="1" fill="{fc}" opacity="0.85" />'
+        f'<rect x="{fx}" y="{fy}" width="5" height="3" rx="1" fill="{fc}" opacity="0.88" />'
         for fx, fy, fc in fallen
     )
 
-    # 3 lush pixel-layered Autumn Maple Trees across the wide stage
+    # 3 lush pixel-layered Coral-Sakura Maple Trees across the wide stage
     def maple_tree(tx: float, scale: float, tint_a: str, tint_b: str, tint_c: str) -> str:
         return f"""
     <g transform="translate({tx}, 152) scale({scale:.2f})">
       <!-- Trunk & Branches -->
-      <rect x="-6" y="-58" width="12" height="58" rx="2" fill="#4a2f1f" />
-      <rect x="-3" y="-56" width="4" height="56" rx="1" fill="#6b4228" />
-      <path d="M-4,-38 L-24,-58 L-19,-62 L-2,-44 Z" fill="#4a2f1f" />
-      <path d="M4,-42 L24,-60 L20,-64 L2,-48 Z" fill="#4a2f1f" />
-      <!-- Layered Autumn Maple Canopy -->
+      <rect x="-6" y="-58" width="12" height="58" rx="2" fill="#3a1c22" />
+      <rect x="-3" y="-56" width="4" height="56" rx="1" fill="#592a33" />
+      <path d="M-4,-38 L-24,-58 L-19,-62 L-2,-44 Z" fill="#3a1c22" />
+      <path d="M4,-42 L24,-60 L20,-64 L2,-48 Z" fill="#3a1c22" />
+      <!-- Layered Coral-Rose Maple Canopy -->
       <circle cx="-26" cy="-68" r="24" fill="{tint_c}" opacity="0.92" />
       <circle cx="26" cy="-70" r="23" fill="{tint_c}" opacity="0.92" />
       <circle cx="0" cy="-90" r="30" fill="{tint_b}" opacity="0.95" />
       <circle cx="-18" cy="-82" r="22" fill="{tint_b}" opacity="0.95" />
       <circle cx="18" cy="-80" r="22" fill="{tint_a}" opacity="0.92" />
       <circle cx="0" cy="-74" r="24" fill="{tint_a}" opacity="0.9" />
-      <circle cx="-8" cy="-98" r="16" fill="#f2a541" opacity="0.82" />
-      <circle cx="12" cy="-94" r="14" fill="#e0b83a" opacity="0.78" />
+      <circle cx="-8" cy="-98" r="16" fill="#ff91a2" opacity="0.85" />
+      <circle cx="12" cy="-94" r="14" fill="#ff6b35" opacity="0.72" />
     </g>"""
 
     trees_svg = (
-        maple_tree(432, 0.92, "#d9622b", "#a8321f", "#6e1f14")
-        + maple_tree(618, 1.06, "#f2a541", "#d9622b", "#8f2c1a")
-        + maple_tree(808, 0.95, "#e0b83a", "#d9622b", "#7a2316")
+        maple_tree(432, 0.92, "#e04c63", "#91263e", "#541828")
+        + maple_tree(618, 1.06, "#ff7d8e", "#e04c63", "#7a1f34")
+        + maple_tree(808, 0.95, "#ff6b35", "#d94660", "#691b2e")
     )
 
     # 5 labeled falling maple leaves (Portfolio, LinkedIn, Codeforces, LeetCode, NovaCPP Docs)
     leaf_links = [
-        ("Portfolio", 392, "#f2a541", 7.4, -0.5),
-        ("LinkedIn", 494, "#d9622b", 8.2, -3.1),
-        ("Codeforces", 596, "#e0b83a", 7.8, -5.4),
-        ("LeetCode", 706, "#f2a541", 8.6, -1.8),
-        ("NovaCPP Docs", 804, "#39d353", 8.0, -4.2),
+        ("Portfolio", 392, "#ff7d8e", 7.4, -0.5),
+        ("LinkedIn", 494, "#ff6b35", 8.2, -3.1),
+        ("Codeforces", 596, "#ff99a8", 7.8, -5.4),
+        ("LeetCode", 706, "#e04c63", 8.6, -1.8),
+        ("NovaCPP Docs", 804, "#ff8c52", 8.0, -4.2),
     ]
     falling_leaves_svg = []
     for label, lx, col, dur, begin in leaf_links:
@@ -801,7 +801,7 @@ def render_maple_grove_svg() -> str:
       <animate attributeName="opacity" values="0;1;1;0.95;0" keyTimes="0;0.14;0.78;0.9;1"
         dur="{dur}s" begin="{begin}s" repeatCount="indefinite" />
       <rect x="{-pill_w / 2:.1f}" y="-10" width="{pill_w:.0f}" height="20" rx="5"
-        fill="#0b140d" fill-opacity="0.92" stroke="{col}" stroke-width="1.1" />
+        fill="#140b0e" fill-opacity="0.92" stroke="{col}" stroke-width="1.1" />
       <g transform="translate({-pill_w / 2 + 11:.1f}, 0)" fill="{col}">
         {maple_leaf_path(0.78)}
       </g>
@@ -809,14 +809,14 @@ def render_maple_grove_svg() -> str:
         font-family="'JetBrains Mono',monospace" font-size="9.6" font-weight="600">{esc(label)}</text>
     </g>""")
 
-    # Extra tiny unlabelled drifting maple leaves for lush autumn motion
+    # Extra tiny unlabelled drifting maple leaves for lush coral-autumn motion
     tiny_leaves = [
-        (366, "#d9622b", 6.2, -1.0),
-        (464, "#f2a541", 7.0, -4.0),
-        (556, "#a8321f", 6.6, -2.5),
-        (666, "#e0b83a", 7.3, -5.1),
-        (760, "#d9622b", 6.4, -0.8),
-        (862, "#f2a541", 6.9, -3.4),
+        (366, "#ff6b35", 6.2, -1.0),
+        (464, "#ff7d8e", 7.0, -4.0),
+        (556, "#e04c63", 6.6, -2.5),
+        (666, "#ff99a8", 7.3, -5.1),
+        (760, "#ff6b35", 6.4, -0.8),
+        (862, "#ff7d8e", 6.9, -3.4),
     ]
     for tx, col, dur, begin in tiny_leaves:
         falling_leaves_svg.append(f"""
@@ -835,9 +835,9 @@ def render_maple_grove_svg() -> str:
       <rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="10" />
     </clipPath>
     <linearGradient id="groveSky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#130d16" />
-      <stop offset="65%" stop-color="#0b140d" />
-      <stop offset="100%" stop-color="#070f09" />
+      <stop offset="0%" stop-color="#1d0d13" />
+      <stop offset="65%" stop-color="#140b0e" />
+      <stop offset="100%" stop-color="#0d0709" />
     </linearGradient>
   </defs>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
@@ -848,11 +848,11 @@ def render_maple_grove_svg() -> str:
   <text x="24" y="64" fill="{GREEN_LEVELS[4]}" font-family="'JetBrains Mono',monospace" font-size="12.5" font-weight="600">portfolio-autumn-psi.vercel.app ↗</text>
 
   <g transform="translate(24, 86)" font-family="'JetBrains Mono',monospace" font-size="11.2">
-    <g transform="translate(6, 4)" fill="#f2a541">{maple_leaf_path(0.7)}</g>
+    <g transform="translate(6, 4)" fill="#ff7d8e">{maple_leaf_path(0.7)}</g>
     <text x="20" y="8" fill="{TEXT_SECONDARY}">Portfolio · LinkedIn</text>
-    <g transform="translate(6, 26)" fill="#d9622b">{maple_leaf_path(0.7)}</g>
+    <g transform="translate(6, 26)" fill="#ff6b35">{maple_leaf_path(0.7)}</g>
     <text x="20" y="30" fill="{TEXT_SECONDARY}">Codeforces · LeetCode</text>
-    <g transform="translate(6, 48)" fill="#39d353">{maple_leaf_path(0.7)}</g>
+    <g transform="translate(6, 48)" fill="#ff99a8">{maple_leaf_path(0.7)}</g>
     <text x="20" y="52" fill="{TEXT_SECONDARY}">NovaCPP Documentation</text>
   </g>
 
@@ -1041,8 +1041,8 @@ def render_novacpp_spotlight_svg(stars: int) -> str:
     <text x="72" y="23.5" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12">Stars</text>
 
     <!-- npm Downloads -->
-    <rect x="154" y="0" width="212" height="38" rx="8" fill="{BG_INNER}" stroke="#4a2f1f" stroke-width="1.2" />
-    <text x="170" y="23.5" fill="#f2a541" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700">5,500+</text>
+    <rect x="154" y="0" width="212" height="38" rx="8" fill="{BG_INNER}" stroke="#59261d" stroke-width="1.2" />
+    <text x="170" y="23.5" fill="#ff6b35" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700">5,500+</text>
     <text x="234" y="23.5" fill="{TEXT_MUTED}" font-family="'JetBrains Mono',monospace" font-size="12">npm downloads</text>
 
     <!-- Docs Pill -->
@@ -1064,11 +1064,11 @@ def main():
 
     nova_stars = next((p["stars"] for p in stats["projects"] if p["name"] == "NovaCPP"), 11)
 
-    write_svg("header.svg", render_header_svg(stats))
-    write_svg("stack.svg", render_tech_stack_svg())
-    write_svg("grid-contributions.svg", render_contributions_svg(contribs, streaks))
-    write_svg("maple-grove.svg", render_maple_grove_svg())
-    write_svg("novacpp-card.svg", render_novacpp_spotlight_svg(nova_stars))
+    write_svg("rose-header.svg", render_header_svg(stats))
+    write_svg("rose-stack.svg", render_tech_stack_svg())
+    write_svg("rose-contributions.svg", render_contributions_svg(contribs, streaks))
+    write_svg("rose-maple.svg", render_maple_grove_svg())
+    write_svg("rose-novacpp.svg", render_novacpp_spotlight_svg(nova_stars))
 
     print(
         f"Generated Commit-Grid SVGs in {OUT_DIR}/ — "
