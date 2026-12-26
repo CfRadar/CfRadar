@@ -344,7 +344,7 @@ def render_header_svg(stats: dict) -> str:
 
     # Fit pixel-font name cleanly inside [bx0 .. w - 28] with zero overflow
     total_cols = len(px_cols)
-    bx0, by0 = 300, 62
+    bx0, by0 = 300, 48
     avail_w = (w - 28) - bx0
     bstep = avail_w / max(total_cols, 1)
     bcell = round(bstep * 0.78, 2)
@@ -378,25 +378,20 @@ def render_header_svg(stats: dict) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="{esc(stats['name'])}, @{esc(USERNAME.lower())}">
   <style>
-    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
     @keyframes nameWave {{ 0%, 100% {{ opacity: 0.72; }} 50% {{ opacity: 1; }} }}
     @keyframes pxPulse {{ 0%, 100% {{ opacity: 0.78; }} 50% {{ opacity: 1; }} }}
-    .cursor {{ animation: blink 1.1s step-end infinite; }}
     .name-wave {{ animation: nameWave 2.8s ease-in-out infinite; }}
     .px-pulse {{ animation: pxPulse 3.6s ease-in-out infinite; }}
   </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
   <g id="avatarMosaic">{"".join(mosaic)}</g>
-  <text x="300" y="45" fill="{TEXT_MUTED}" font-family="'JetBrains Mono','Fira Code',monospace" font-size="13">~/{esc(USERNAME.lower())} $ whoami</text>
-  <rect x="450" y="34" width="7.5" height="13" rx="1" fill="{GREEN_LEVELS[4]}" class="cursor" />
   <g id="pixelName">{"".join(banner_cells)}</g>
   <g id="legend">{"".join(legend)}</g>
-  <text x="300" y="182" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700">C++ Framework &amp; ML Developer</text>
-  <g transform="translate(300, 200)">
+  <text x="300" y="178" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="23" font-weight="700">C++ Framework &amp; ML Developer</text>
+  <g transform="translate(300, 198)">
     <path d="M7 0C3.7 0 1 2.7 1 6c0 4.5 6 10 6 10s6-5.5 6-10c0-3.3-2.7-6-6-6zm0 8.2c-1.2 0-2.2-1-2.2-2.2S5.8 3.8 7 3.8s2.2 1 2.2 2.2S8.2 8.2 7 8.2z" fill="none" stroke="{GREEN_LEVELS[3]}" stroke-width="1.4" />
     <text x="20" y="12" fill="{TEXT_SECONDARY}" font-family="'JetBrains Mono',monospace" font-size="14">{esc(stats['location'])}</text>
   </g>
-  <text x="300" y="244" fill="{GREEN_LEVELS[4]}" font-family="'JetBrains Mono',monospace" font-size="13.5" font-weight="600">@{esc(USERNAME.lower())}  ·  C++17 · Frameworks · ML · GSoC 2027</text>
 </svg>
 """
 
