@@ -319,14 +319,17 @@ def render_header_svg(stats: dict) -> str:
     gap = 1.0
     step = cell + gap
     ax0, ay0 = 26, 20
+    mosaic_size = len(AVATAR_GRID) * step - gap
     mosaic = []
     for r, row in enumerate(AVATAR_GRID):
         for c, ch in enumerate(row):
             lvl = int(ch)
             anim_attr = ""
-            if lvl >= 6:
-                delay = ((r * 3 + c * 5) % 16) * 0.22
-                anim_attr = f' class="px-pulse" style="animation-delay:{delay:.2f}s"'
+            if lvl >= 2:
+                # Smooth diagonal shimmer wave sweeping across the portrait
+                delay = (r + c) * 0.055
+                cls = "px-bright" if lvl >= 5 else "px-mid"
+                anim_attr = f' class="{cls}" style="animation-delay:{delay:.2f}s"'
             mosaic.append(
                 f'<rect x="{ax0 + c * step:.1f}" y="{ay0 + r * step:.1f}" '
                 f'width="{cell}" height="{cell}" rx="1.2" fill="{AVATAR_GREEN_8[lvl]}"{anim_attr} />'
@@ -377,14 +380,51 @@ def render_header_svg(stats: dict) -> str:
     legend.append(f'<text x="{lx + 58}" y="{ly + 7}" fill="{TEXT_MUTED}" font-family="monospace" font-size="10">More</text>')
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="{esc(stats['name'])}, @{esc(USERNAME.lower())}">
+  <defs>
+    <clipPath id="portraitClip">
+      <rect x="{ax0}" y="{ay0}" width="{mosaic_size:.1f}" height="{mosaic_size:.1f}" rx="8" />
+    </clipPath>
+    <linearGradient id="portraitSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff5f0" stop-opacity="0" />
+      <stop offset="45%" stop-color="#ffb3a8" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#fff5f0" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#ffb3a8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#fff5f0" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="scanLine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffa499" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffa499" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#ffa499" stop-opacity="0" />
+    </linearGradient>
+  </defs>
   <style>
     @keyframes nameWave {{ 0%, 100% {{ opacity: 0.72; }} 50% {{ opacity: 1; }} }}
-    @keyframes pxPulse {{ 0%, 100% {{ opacity: 0.78; }} 50% {{ opacity: 1; }} }}
+    @keyframes pxBright {{ 0%, 100% {{ opacity: 0.62; }} 35%, 65% {{ opacity: 1; }} }}
+    @keyframes pxMid {{ 0%, 100% {{ opacity: 0.72; }} 50% {{ opacity: 1; }} }}
+    @keyframes frameGlow {{ 0%, 100% {{ stroke-opacity: 0.35; }} 50% {{ stroke-opacity: 0.9; }} }}
     .name-wave {{ animation: nameWave 2.8s ease-in-out infinite; }}
-    .px-pulse {{ animation: pxPulse 3.6s ease-in-out infinite; }}
+    .px-bright {{ animation: pxBright 4.2s ease-in-out infinite; }}
+    .px-mid {{ animation: pxMid 4.2s ease-in-out infinite; }}
+    .frame-glow {{ animation: frameGlow 3.8s ease-in-out infinite; }}
   </style>
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5" />
-  <g id="avatarMosaic">{"".join(mosaic)}</g>
+  <g clip-path="url(#portraitClip)">
+    <g id="avatarMosaic">{"".join(mosaic)}</g>
+    <!-- Diagonal warm holographic light sweep -->
+    <g transform="rotate(24 {ax0 + mosaic_size/2:.1f} {ay0 + mosaic_size/2:.1f})">
+      <rect x="{ax0 - 120}" y="{ay0 - 80}" width="96" height="{mosaic_size + 160:.1f}" fill="url(#portraitSheen)">
+        <animateTransform attributeName="transform" type="translate"
+          values="0,0; 460,0; 460,0" keyTimes="0; 0.55; 1"
+          dur="4.8s" repeatCount="indefinite" />
+      </rect>
+    </g>
+    <!-- Subtle vertical CRT warm scanline -->
+    <rect x="{ax0}" y="{ay0 - 24}" width="{mosaic_size:.1f}" height="22" fill="url(#scanLine)">
+      <animateTransform attributeName="transform" type="translate"
+        values="0,0; 0,{mosaic_size + 48:.1f}" dur="5.5s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <rect x="{ax0 - 2}" y="{ay0 - 2}" width="{mosaic_size + 4:.1f}" height="{mosaic_size + 4:.1f}" rx="8" fill="none" stroke="{GREEN_LEVELS[3]}" stroke-width="1.2" class="frame-glow" />
   <g id="pixelName">{"".join(banner_cells)}</g>
   <g id="legend">{"".join(legend)}</g>
   <text x="300" y="178" fill="{TEXT_PRIMARY}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="23" font-weight="700">C++ Framework &amp; ML Developer</text>
@@ -1064,7 +1104,7 @@ def main():
 
     nova_stars = next((p["stars"] for p in stats["projects"] if p["name"] == "NovaCPP"), 11)
 
-    write_svg("warm-header.svg", render_header_svg(stats))
+    write_svg("hero-header.svg", render_header_svg(stats))
     write_svg("warm-stack.svg", render_tech_stack_svg())
     write_svg("warm-contributions.svg", render_contributions_svg(contribs, streaks))
     write_svg("warm-maple.svg", render_maple_grove_svg())
