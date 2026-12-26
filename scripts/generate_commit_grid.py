@@ -811,7 +811,7 @@ def main():
     contribs = fetch_contributions(USERNAME)
     streaks = compute_streaks(contribs)
 
-    write_svg("grid-header.svg", render_header_svg(stats))
+    write_svg("header.svg", render_header_svg(stats))
     write_svg("grid-about.svg", render_about_svg(stats, streaks))
     write_svg("grid-stats.svg", render_stats_svg(stats, streaks))
     write_svg("grid-langs.svg", render_langs_svg(stats))
