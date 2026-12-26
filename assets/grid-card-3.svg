@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 174" width="100%" role="img" aria-label="backend-basic-login-Signup">
+  <rect x="1" y="1" width="450" height="172" rx="14" fill="#0b140d" stroke="#18301e" stroke-width="1.5" />
+  <!-- Repo bookmark icon -->
+  <path d="M26 26 h12 v18 l-6-4 l-6 4 z" fill="none" stroke="#26a641" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="50" y="38" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="18" font-weight="700">backend-basic-login-Signup</text>
+  <text x="50" y="57" fill="#768b7c" font-family="'JetBrains Mono',monospace" font-size="11.5">github.com/cfradar/backend-basic-login-Signup</text>
+  <rect x="400" y="24" width="7.5" height="7.5" rx="1.5" fill="#006d32" /><rect x="410" y="24" width="7.5" height="7.5" rx="1.5" fill="#26a641" /><rect x="420" y="24" width="7.5" height="7.5" rx="1.5" fill="#39d353" /><rect x="400" y="34" width="7.5" height="7.5" rx="1.5" fill="#26a641" /><rect x="410" y="34" width="7.5" height="7.5" rx="1.5" fill="#39d353" /><rect x="420" y="34" width="7.5" height="7.5" rx="1.5" fill="#26a641" /><rect x="400" y="44" width="7.5" height="7.5" rx="1.5" fill="#39d353" /><rect x="410" y="44" width="7.5" height="7.5" rx="1.5" fill="#26a641" /><rect x="420" y="44" width="7.5" height="7.5" rx="1.5" fill="#006d32" />
+
+  <text x="26" y="96" fill="#b8c7bc" font-family="'JetBrains Mono',monospace" font-size="12.5">Maintained open-source WebOS starter with</text>
+  <text x="26" y="116" fill="#b8c7bc" font-family="'JetBrains Mono',monospace" font-size="12.5">CONTRIBUTING.md, 50+ scoped issues &amp; active...</text>
+
+  <rect x="26" y="140" width="10" height="10" rx="2" fill="#3178c6" />
+  <text x="44" y="149" fill="#768b7c" font-family="'JetBrains Mono',monospace" font-size="12">TypeScript</text>
+  <text x="426" y="149" text-anchor="end" fill="#768b7c" font-family="'JetBrains Mono',monospace" font-size="12.5">★ 0</text>
+</svg>
