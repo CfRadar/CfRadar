@@ -21,14 +21,14 @@
   <rect x="58" y="176" width="9" height="9" rx="2" fill="#9c473d" stroke="#fff5f0" stroke-width="1.1" />
   <text x="74" y="184" fill="#b08e84" font-family="'JetBrains Mono',monospace" font-size="10.5">longest streak</text>
   <text x="523.1999999999999" y="184" fill="#b08e84" font-family="monospace" font-size="10">Less</text><rect x="551.1999999999999" y="176" width="8.5" height="8.5" rx="1.6" fill="#261916" /><rect x="562.1999999999999" y="176" width="8.5" height="8.5" rx="1.6" fill="#592b24" /><rect x="573.1999999999999" y="176" width="8.5" height="8.5" rx="1.6" fill="#9c473d" /><rect x="584.1999999999999" y="176" width="8.5" height="8.5" rx="1.6" fill="#e37268" /><rect x="595.1999999999999" y="176" width="8.5" height="8.5" rx="1.6" fill="#ffa499" /><text x="611.1999999999999" y="184" fill="#b08e84" font-family="monospace" font-size="10">More</text>
-  <text x="58" y="212" fill="#fff5f0" font-family="'JetBrains Mono',monospace" font-size="12.5" font-weight="600">705 contributions in the last year</text>
+  <text x="58" y="212" fill="#fff5f0" font-family="'JetBrains Mono',monospace" font-size="12.5" font-weight="600">707 contributions in the last year</text>
 
   <!-- Vertical dotted divider -->
   <line x1="692" y1="64" x2="692" y2="212" stroke="#38241e" stroke-width="1.5" stroke-dasharray="3 5" />
 
   <!-- Right Stats Column -->
   <text x="716" y="76" fill="#b08e84" font-family="'JetBrains Mono',monospace" font-size="11">Total contributions</text>
-  <text x="716" y="99" fill="#fff5f0" font-family="'JetBrains Mono',monospace" font-size="22" font-weight="700">705</text>
+  <text x="716" y="99" fill="#fff5f0" font-family="'JetBrains Mono',monospace" font-size="22" font-weight="700">707</text>
   <text x="716" y="114" fill="#b08e84" font-family="'JetBrains Mono',monospace" font-size="10">Dec 31, 2025 - Present</text>
 
   <text x="716" y="138" fill="#b08e84" font-family="'JetBrains Mono',monospace" font-size="11">Current streak</text>
